@@ -1,0 +1,1729 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ঢাকা জেলা · জীবন্ত অ্যাটলাস — Dhaka District Living Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#050b0a; --bg0:#07110f; --bg1:#0b1a17; --surface:#10201c; --surface2:#152b25;
+  --overlay:#19332c; --line:#22423a; --line2:#2f5c51;
+  --text:#e9f4ee; --muted:#8ea9a0; --dim:#5f7a72;
+  --teal:#17b3a3; --teal2:#2fd6c2; --tealdeep:#0a6b63;
+  --river:#35c6f4; --paddy:#8fd44c; --jute:#f0b23d; --brick:#e2503c;
+  --magenta:#f0468c; --indigo:#6b6bd6; --sand:#e0c089;
+  --ok:#4fc97a; --warn:#f2b33d; --bad:#e2503c; --info:#35c6f4;
+  --top:66px;
+  --bn:'Hind Siliguri','Noto Sans Bengali','Kalpurush',system-ui,sans-serif;
+  --dis:'Space Grotesk','Hind Siliguri',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--bg0); color:var(--text); font-family:var(--bn);
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+   radial-gradient(70% 55% at 12% 0%, rgba(23,179,163,.20), transparent 62%),
+   radial-gradient(55% 50% at 92% 8%, rgba(107,107,214,.17), transparent 60%),
+   radial-gradient(60% 60% at 70% 96%, rgba(240,178,61,.11), transparent 62%),
+   radial-gradient(50% 45% at 30% 88%, rgba(53,198,244,.10), transparent 60%),
+   linear-gradient(168deg,#07110f 0%,#081613 45%,#06100e 100%);
+  animation:drift 34s ease-in-out infinite alternate;
+}
+@keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-2%,1.5%,0) scale(1.06)}}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.30;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.55'/></svg>");}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:linear-gradient(180deg,#081512,#0c1e1a);border-left:1px solid var(--line)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--teal2),var(--tealdeep));border-radius:9px;border:2px solid #081512}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#57f0dc,#0e8a7f)}
+::-webkit-scrollbar-corner{background:#081512}
+*{scrollbar-color:var(--teal) #081512;scrollbar-width:thin}
+
+/* ---------- TOP BAR ---------- */
+.topbar{position:fixed;top:0;left:0;right:0;height:var(--top);z-index:60;
+  display:flex;align-items:center;gap:16px;padding:0 16px;
+  background:linear-gradient(180deg,rgba(8,20,17,.96),rgba(8,20,17,.82));
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--line);
+  box-shadow:0 10px 34px -18px #000;}
+.brand{display:flex;align-items:center;gap:11px;flex:0 0 auto}
+.mark{width:36px;height:36px;filter:drop-shadow(0 0 10px rgba(23,179,163,.55))}
+.brandtext b{display:block;font-family:var(--bn);font-weight:700;font-size:17px;line-height:1.1;letter-spacing:.2px}
+.brandtext span{display:block;font-family:var(--dis);font-size:9.5px;letter-spacing:2.2px;color:var(--teal2);text-transform:uppercase}
+.search{position:relative;flex:1 1 auto;max-width:430px}
+.search input{width:100%;height:38px;border-radius:11px;border:1px solid var(--line2);
+  background:linear-gradient(180deg,#0c1c18,#0a1714);color:var(--text);padding:0 13px 0 34px;
+  font-family:var(--bn);font-size:13.5px;outline:none;transition:.2s}
+.search input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(23,179,163,.16)}
+.search svg{position:absolute;left:11px;top:11px;width:16px;height:16px;opacity:.6}
+.results{position:absolute;top:44px;left:0;right:0;max-height:290px;overflow:auto;z-index:70;
+  background:var(--overlay);border:1px solid var(--line2);border-radius:12px;
+  box-shadow:0 24px 50px -18px #000;display:none}
+.results.open{display:block}
+.results div{padding:9px 13px;font-size:13px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(34,66,58,.55)}
+.results div:last-child{border-bottom:0}
+.results div:hover,.results div.act{background:linear-gradient(90deg,rgba(23,179,163,.20),transparent)}
+.results small{color:var(--dim);font-family:var(--mono);font-size:10px}
+.topactions{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.clock{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--jute);
+  background:rgba(240,178,61,.10);border:1px solid rgba(240,178,61,.34);
+  padding:6px 10px;border-radius:9px;letter-spacing:.5px;white-space:nowrap}
+.btn{font-family:var(--bn);font-size:12.5px;font-weight:600;color:var(--text);cursor:pointer;
+  background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line2);
+  padding:8px 12px;border-radius:10px;transition:.18s;white-space:nowrap}
+.btn:hover{border-color:var(--teal);transform:translateY(-1px);box-shadow:0 8px 18px -10px var(--teal)}
+.btn:active{transform:translateY(0)}
+.btn.primary{background:linear-gradient(135deg,var(--teal),var(--tealdeep));border-color:var(--teal2);color:#04211d}
+.btn.primary:hover{box-shadow:0 10px 24px -10px var(--teal2)}
+.btn.sound{border-color:rgba(143,212,76,.4)}
+.btn.sound.off{opacity:.62;border-color:var(--line)}
+.btn.sound.pending{animation:pulseS 1.9s ease-in-out infinite}
+@keyframes pulseS{0%,100%{box-shadow:0 0 0 0 rgba(143,212,76,.34)}50%{box-shadow:0 0 0 7px rgba(143,212,76,0)}}
+
+/* ---------- APP GRID ---------- */
+.app{position:relative;z-index:5;margin-top:var(--top);height:calc(100vh - var(--top));
+  display:grid;grid-template-columns:322px minmax(0,1fr) 336px;gap:12px;padding:12px}
+.rail{overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:12px;padding-right:4px}
+.card{background:linear-gradient(165deg,rgba(21,43,37,.92),rgba(13,26,23,.92));
+  border:1px solid var(--line);border-radius:15px;padding:14px;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--teal),transparent);opacity:.55}
+.ctitle{font-family:var(--dis);font-size:9.5px;letter-spacing:2.4px;text-transform:uppercase;color:var(--teal2);margin-bottom:9px;display:flex;align-items:center;gap:7px}
+.ctitle i{width:5px;height:5px;border-radius:50%;background:var(--teal2);box-shadow:0 0 8px var(--teal2);font-style:normal}
+
+.answer{background:linear-gradient(150deg,rgba(23,179,163,.20),rgba(107,107,214,.13) 55%,rgba(13,26,23,.95));border-color:var(--line2)}
+.answer h2{font-size:26px;font-weight:700;line-height:1.15;margin:2px 0 4px}
+.answer h2 em{font-style:normal;color:var(--jute)}
+.answer .score{font-family:var(--mono);font-size:11px;color:var(--teal2);letter-spacing:1px}
+.answer p{font-size:12.5px;line-height:1.65;color:#c6dbd3;margin-top:8px}
+.answer .tagrow{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.tag{font-size:10.5px;padding:3px 8px;border-radius:20px;border:1px solid var(--line2);background:rgba(23,179,163,.10);color:#bfe6df;font-weight:500}
+.tag.j{border-color:rgba(240,178,61,.42);background:rgba(240,178,61,.11);color:var(--jute)}
+.tag.m{border-color:rgba(240,70,140,.42);background:rgba(240,70,140,.11);color:#ff8fbb}
+
+.rankrow{display:grid;grid-template-columns:20px 1fr 40px;gap:9px;align-items:center;
+  padding:7px 8px;border-radius:10px;cursor:pointer;transition:.16s;border:1px solid transparent}
+.rankrow:hover{background:rgba(23,179,163,.09);border-color:var(--line)}
+.rankrow.sel{background:linear-gradient(90deg,rgba(23,179,163,.22),transparent);border-color:var(--tealdeep)}
+.rankrow .no{font-family:var(--mono);font-size:11px;color:var(--dim);text-align:center}
+.rankrow.sel .no{color:var(--jute)}
+.rname{font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
+.rname span{font-size:9px;font-family:var(--dis);letter-spacing:1px;color:var(--dim)}
+.bar{height:5px;border-radius:4px;background:#0a1714;margin-top:5px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.rscore{font-family:var(--mono);font-size:14px;font-weight:700;text-align:right}
+.caveat{margin-top:10px;padding:9px 10px;border-radius:10px;font-size:11.5px;line-height:1.6;
+  background:rgba(240,70,140,.09);border:1px solid rgba(240,70,140,.3);color:#ffc3da}
+.caveat b{color:var(--magenta)}
+.radarwrap{display:flex;justify-content:center}
+#radar{width:100%;max-width:280px;height:auto}
+.critlist{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin-top:8px}
+.crit{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--muted)}
+.crit i{width:8px;height:8px;border-radius:2px;flex:0 0 auto}
+.crit b{margin-left:auto;font-family:var(--mono);color:var(--text);font-size:10.5px}
+
+/* inspector */
+.insp .empty{font-size:12px;color:var(--dim);line-height:1.7}
+.igrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.ibox{background:rgba(7,17,15,.6);border:1px solid var(--line);border-radius:10px;padding:8px 9px}
+.ibox label{display:block;font-size:9.5px;letter-spacing:.6px;color:var(--dim);text-transform:uppercase;font-family:var(--dis)}
+.ibox b{display:block;font-family:var(--mono);font-size:15px;font-weight:700;margin-top:3px}
+.ibox small{font-size:10px;color:var(--muted)}
+.mixbar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:9px;border:1px solid var(--line)}
+.mixbar i{display:block;height:100%}
+.mixkey{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:7px}
+.mixkey span{font-size:10px;color:var(--muted);display:flex;align-items:center;gap:4px}
+.mixkey i{width:7px;height:7px;border-radius:2px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-family:var(--mono);
+  padding:3px 7px;border-radius:6px;border:1px solid var(--line2);color:var(--muted)}
+.chip.ok{border-color:rgba(79,201,122,.45);color:var(--ok);background:rgba(79,201,122,.09)}
+.chip.warn{border-color:rgba(242,179,61,.45);color:var(--warn);background:rgba(242,179,61,.09)}
+.chip.bad{border-color:rgba(226,80,60,.45);color:var(--bad);background:rgba(226,80,60,.09)}
+.chip.info{border-color:rgba(53,198,244,.45);color:var(--info);background:rgba(53,198,244,.09)}
+
+/* ---------- STAGE ---------- */
+.stage{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line2);
+  background:#06100e;box-shadow:0 30px 70px -34px #000, inset 0 0 0 1px rgba(47,214,194,.07)}
+#map{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+#map.drag{cursor:grabbing}
+.vig{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 100% at 50% 45%,transparent 52%,rgba(3,9,8,.62) 100%);}
+.scan{position:absolute;inset:0;pointer-events:none;opacity:.14;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px)}
+.hud{position:absolute;pointer-events:none;font-family:var(--mono);font-size:10.5px;
+  background:rgba(6,16,14,.74);border:1px solid rgba(47,214,194,.24);border-radius:10px;
+  padding:8px 10px;backdrop-filter:blur(7px);line-height:1.65;color:#cfe6df}
+.hud b{color:var(--teal2);font-weight:700}
+.hud .k{color:var(--dim)}
+.tl{top:12px;left:12px}
+.tr{top:12px;right:12px;display:flex;align-items:center;gap:10px}
+.bl{bottom:12px;left:12px}
+.br{bottom:12px;right:12px;font-family:var(--bn);font-size:10.5px;color:var(--muted);max-width:230px;text-align:right}
+.compass{width:44px;height:44px}
+.scaleline{height:5px;border-left:2px solid var(--teal2);border-right:2px solid var(--teal2);
+  border-bottom:2px solid var(--teal2);margin-top:4px}
+.modelnote{position:absolute;top:12px;left:50%;transform:translateX(-50%);pointer-events:none;
+  font-size:10px;font-family:var(--mono);letter-spacing:1px;color:#ffd9a1;
+  background:rgba(240,178,61,.13);border:1px solid rgba(240,178,61,.4);padding:5px 11px;border-radius:20px}
+.layerchips{position:absolute;left:12px;top:96px;display:flex;flex-direction:column;gap:5px;z-index:8}
+.lchip{font-family:var(--bn);font-size:11.5px;font-weight:600;cursor:pointer;color:#bfd9d2;
+  background:rgba(6,16,14,.8);border:1px solid var(--line);padding:6px 10px;border-radius:9px;
+  transition:.16s;backdrop-filter:blur(6px);text-align:left;display:flex;align-items:center;gap:7px}
+.lchip i{width:8px;height:8px;border-radius:2px;flex:0 0 auto}
+.lchip:hover{border-color:var(--teal);transform:translateX(3px)}
+.lchip.on{background:linear-gradient(90deg,rgba(23,179,163,.34),rgba(6,16,14,.85));border-color:var(--teal2);color:#fff}
+.legend{position:absolute;right:12px;bottom:64px;background:rgba(6,16,14,.82);border:1px solid var(--line2);
+  border-radius:11px;padding:9px 11px;backdrop-filter:blur(8px);min-width:158px;display:none}
+.legend.on{display:block}
+.legend h5{font-family:var(--bn);font-size:11.5px;font-weight:700;margin-bottom:6px;color:var(--text)}
+.lgrow{display:flex;align-items:center;gap:7px;font-size:10px;font-family:var(--mono);color:var(--muted);margin-top:3px}
+.lgrow i{width:16px;height:9px;border-radius:2px;flex:0 0 auto;border:1px solid rgba(0,0,0,.35)}
+.tooltip{position:absolute;pointer-events:none;z-index:20;display:none;
+  background:rgba(8,22,19,.95);border:1px solid var(--tealdeep);border-radius:10px;padding:8px 10px;
+  font-size:11.5px;box-shadow:0 16px 34px -14px #000;min-width:150px}
+.tooltip.on{display:block}
+.tooltip b{display:block;font-size:12.5px;margin-bottom:3px}
+.tooltip .r{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.tooltip .r em{font-style:normal;color:var(--text)}
+.zoomctl{position:absolute;right:12px;top:74px;display:flex;flex-direction:column;gap:5px;z-index:8}
+.zbtn{width:32px;height:32px;border-radius:9px;border:1px solid var(--line2);cursor:pointer;
+  background:rgba(6,16,14,.85);color:var(--teal2);font-size:16px;font-family:var(--dis);
+  display:grid;place-items:center;transition:.15s;backdrop-filter:blur(6px)}
+.zbtn:hover{border-color:var(--teal2);background:rgba(23,179,163,.22);color:#fff}
+.renderbar{position:absolute;left:0;top:0;height:2px;width:0;z-index:30;
+  background:linear-gradient(90deg,var(--teal2),var(--jute));box-shadow:0 0 10px var(--teal2);transition:width .1s linear,opacity .3s}
+.boot{position:absolute;inset:0;z-index:40;display:grid;place-items:center;background:radial-gradient(60% 60% at 50% 45%,#0b1c18,#050d0c);transition:opacity .6s}
+.boot.hide{opacity:0;pointer-events:none}
+.bootin{text-align:center;width:min(340px,80%)}
+.bootin h4{font-family:var(--bn);font-size:16px;font-weight:600;margin-bottom:4px}
+.bootin p{font-family:var(--mono);font-size:10.5px;color:var(--teal2);letter-spacing:1px;min-height:16px}
+.bootbar{height:4px;background:#0a1714;border-radius:4px;overflow:hidden;margin-top:14px;border:1px solid var(--line)}
+.bootbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--jute));transition:width .18s}
+.hexspin{width:56px;height:56px;margin:0 auto 16px;animation:spin 3.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- CONTROL DECK ---------- */
+.right{background:linear-gradient(170deg,rgba(16,32,28,.9),rgba(9,18,16,.94));
+  border:1px solid var(--line);border-radius:15px;padding:0;overflow:hidden;display:flex;flex-direction:column}
+.deckhead{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;
+  background:linear-gradient(90deg,rgba(23,179,163,.16),transparent)}
+.deckhead b{font-family:var(--bn);font-size:14px}
+.deckhead span{font-family:var(--dis);font-size:9px;letter-spacing:2px;color:var(--teal2)}
+.deck{overflow-y:auto;padding:12px 14px 20px;flex:1}
+.grp{margin-bottom:15px}
+.grp>h6{font-family:var(--dis);font-size:9px;letter-spacing:2.2px;text-transform:uppercase;color:var(--dim);
+  margin-bottom:9px;padding-bottom:5px;border-bottom:1px dashed rgba(34,66,58,.9);display:flex;justify-content:space-between}
+.ctl{margin-bottom:11px}
+.ctl .lab{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;margin-bottom:5px;gap:8px}
+.ctl .lab span{color:#c3d9d2;font-weight:500}
+.ctl .lab b{font-family:var(--mono);font-size:11px;color:var(--jute);font-weight:700}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:20px;background:transparent;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:5px;
+  background:linear-gradient(90deg,var(--tealdeep),var(--teal),var(--jute));border:1px solid var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;margin-top:-6px;
+  background:radial-gradient(circle at 34% 32%,#fff,var(--teal2) 55%,var(--tealdeep));
+  border:1px solid #04211d;box-shadow:0 0 10px rgba(47,214,194,.7);transition:.15s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.18);box-shadow:0 0 16px rgba(47,214,194,.95)}
+input[type=range]::-moz-range-track{height:6px;border-radius:5px;background:linear-gradient(90deg,var(--tealdeep),var(--teal),var(--jute));border:1px solid var(--line)}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 34% 32%,#fff,var(--teal2) 55%,var(--tealdeep));border:1px solid #04211d;box-shadow:0 0 10px rgba(47,214,194,.7)}
+select{width:100%;height:34px;border-radius:9px;border:1px solid var(--line2);color:var(--text);
+  background:linear-gradient(180deg,#0e1f1b,#0a1714);font-family:var(--bn);font-size:12.5px;padding:0 30px 0 10px;
+  outline:none;cursor:pointer;appearance:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4l4 4 4-4' stroke='%232fd6c2' stroke-width='1.6' fill='none' stroke-linecap='round'/></svg>");
+  background-repeat:no-repeat;background-position:right 10px center}
+select:focus{border-color:var(--teal)}
+option{background:#0e1f1b;color:#e9f4ee}
+.swrow{display:flex;align-items:center;justify-content:space-between;padding:6px 0;font-size:12px}
+.sw{width:40px;height:22px;border-radius:20px;background:#0a1714;border:1px solid var(--line2);position:relative;cursor:pointer;transition:.2s;flex:0 0 auto}
+.sw i{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--dim);transition:.2s}
+.sw.on{background:linear-gradient(90deg,var(--tealdeep),var(--teal));border-color:var(--teal2)}
+.sw.on i{left:20px;background:#fff;box-shadow:0 0 9px rgba(255,255,255,.75)}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line2);background:#0d1e1a;color:var(--teal2);cursor:pointer;font-size:15px;line-height:1;font-family:var(--dis)}
+.stepper button:hover{background:rgba(23,179,163,.2)}
+.stepper .val{flex:1;text-align:center;font-family:var(--mono);font-size:12px;color:var(--jute);
+  background:#0a1714;border:1px solid var(--line);border-radius:8px;padding:5px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.acts .btn{width:100%;text-align:center;font-size:11.5px;padding:9px 6px}
+.acts .wide{grid-column:1/-1}
+.btn.warnb{border-color:rgba(240,178,61,.45);color:var(--jute)}
+.btn.magb{border-color:rgba(240,70,140,.45);color:#ff8fbb}
+
+/* ---------- PROVENANCE ---------- */
+.prov{position:relative;z-index:5;padding:34px 20px 20px;max-width:1500px;margin:0 auto}
+.provhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:16px}
+.provhead h3{font-size:25px;font-weight:700;line-height:1.2}
+.provhead h3 em{font-style:normal;color:var(--teal2)}
+.provhead p{font-size:12.5px;color:var(--muted);max-width:640px;line-height:1.7;margin-top:6px}
+.disc{font-size:11.5px;line-height:1.7;padding:11px 13px;border-radius:12px;max-width:430px;
+  background:rgba(240,178,61,.09);border:1px solid rgba(240,178,61,.32);color:#ffdfae}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:rgba(11,26,23,.75)}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th{font-family:var(--dis);font-size:9.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--teal2);
+  text-align:left;padding:11px 13px;border-bottom:1px solid var(--line2);background:rgba(23,179,163,.07);white-space:nowrap}
+td{padding:10px 13px;font-size:12.5px;border-bottom:1px solid rgba(34,66,58,.5);vertical-align:top;line-height:1.55}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:.15s}
+tbody tr:hover{background:rgba(23,179,163,.07)}
+td.src{font-family:var(--mono);font-size:11px;color:#b9d4cc}
+td.note{color:var(--muted);font-size:11.5px}
+.gapgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:11px;margin-top:16px}
+.gapcard{background:linear-gradient(160deg,rgba(21,43,37,.85),rgba(11,22,19,.9));border:1px solid var(--line);
+  border-left:3px solid var(--brick);border-radius:12px;padding:12px 13px}
+.gapcard h6{font-size:13px;font-weight:700;margin-bottom:5px;display:flex;align-items:center;gap:7px}
+.gapcard p{font-size:11.5px;color:var(--muted);line-height:1.65}
+.gapcard.fix{border-left-color:var(--ok)}
+footer{position:relative;z-index:5;padding:22px 20px 34px;text-align:center;border-top:1px solid var(--line);margin-top:22px}
+footer p{font-size:11.5px;color:var(--dim);line-height:1.9}
+footer b{color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:90;opacity:0;
+  background:linear-gradient(135deg,var(--overlay),var(--surface));border:1px solid var(--teal2);
+  color:var(--text);padding:11px 18px;border-radius:12px;font-size:13px;pointer-events:none;
+  box-shadow:0 20px 44px -18px #000;transition:.35s cubic-bezier(.2,.8,.2,1)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:1240px){.app{grid-template-columns:290px minmax(0,1fr) 300px}}
+@media(max-width:1080px){
+  .app{display:flex;flex-direction:column;height:auto}
+  .stage{order:1;height:62vh;min-height:400px}
+  .right{order:2;max-height:none}
+  .left{order:3}
+  .rail{overflow:visible}
+  .deck{overflow:visible}
+  .search{max-width:none}
+}
+@media(max-width:720px){
+  :root{--top:112px}
+  .topbar{flex-wrap:wrap;height:var(--top);padding:8px 12px;align-content:center;gap:8px}
+  .brand{order:1}.topactions{order:2;margin-left:auto}.search{order:3;flex-basis:100%}
+  .clock{display:none}
+  .btn{font-size:11.5px;padding:7px 9px}
+  .stage{height:56vh;min-height:340px}
+  .layerchips{top:auto;bottom:52px;left:8px;flex-direction:row;flex-wrap:wrap;max-width:calc(100% - 90px)}
+  .lchip{font-size:10.5px;padding:5px 8px}
+  .legend{bottom:auto;top:64px;right:8px;min-width:130px}
+  .hud.bl,.hud.br{display:none}
+  .provhead h3{font-size:20px}
+}
+</style>
+</head>
+<body>
+<div class="aurora"></div><div class="grain"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 40 40" fill="none">
+      <path d="M20 2.6l15 8.7v17.4L20 37.4 5 28.7V11.3z" stroke="#17b3a3" stroke-width="1.6"/>
+      <path d="M20 7.4l10.8 6.3v12.6L20 32.6 9.2 26.3V13.7z" stroke="#f0b23d" stroke-width="1" opacity=".65"/>
+      <path d="M7 24c5-1 6-8 12-8s7 7 14 5" stroke="#35c6f4" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="20" cy="19" r="2.6" fill="#8fd44c"/>
+    </svg>
+    <div class="brandtext"><b>ঢাকা জেলা</b><span>Living Atlas</span></div>
+  </div>
+  <div class="search">
+    <svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="#2fd6c2" stroke-width="1.6"/><path d="M11 11l4 4" stroke="#2fd6c2" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <input id="search" autocomplete="off" placeholder="জায়গা খুঁজুন — সাভার, বুড়িগঙ্গা, সংসদ ভবন…">
+    <div class="results" id="results"></div>
+  </div>
+  <div class="topactions">
+    <div class="clock" id="clock">--:--</div>
+    <button class="btn sound pending" id="soundBtn">🔊 শব্দ চালু</button>
+    <button class="btn" id="srcBtn">সোর্স ও গ্যাপ ↓</button>
+    <button class="btn primary" id="pngBtn">PNG এক্সপোর্ট</button>
+  </div>
+</header>
+
+<main class="app">
+  <!-- LEFT -->
+  <aside class="rail left">
+    <section class="card answer">
+      <div class="ctitle"><i></i>প্রশ্নের উত্তর · WHICH DISTRICT</div>
+      <h2>সবচেয়ে পরিষ্কার ডেটা: <em>ঢাকা জেলা</em></h2>
+      <div class="score">COMPOSITE 94 / 100 · ৮টি মানদণ্ডের সম্পাদকীয় মূল্যায়ন</div>
+      <p>একটি নির্দিষ্ট জেলা বাছতে হলে <b>ঢাকা</b>। কারণ একটাই না — আটটি স্তরেই এটি এগিয়ে: সর্বোচ্চ OSM ঘনত্ব, RAJUK DAP-র ভূমি-ব্যবহার GIS, WASA নেটওয়ার্ক, MRT-৬ ও এলিভেটেড এক্সপ্রেসওয়ের লাইন ডেটা, DoE + CASE বায়ু-মনিটর, এবং সবচেয়ে ঘন গবেষণা-কভারেজ। জেলার <b>সব উপজেলাতেই</b> কভারেজ আছে — সেটাই আসল পার্থক্য।</p>
+      <div class="tagrow"><span class="tag">Census 2022</span><span class="tag">OSM সর্বোচ্চ</span><span class="tag j">RAJUK DAP</span><span class="tag">VIIRS প্রবল</span><span class="tag">MRT/BRT</span></div>
+    </section>
+
+    <section class="card">
+      <div class="ctitle"><i></i>জেলা র‍্যাঙ্কিং · ৮ জেলা</div>
+      <div id="rankList"></div>
+      <div class="caveat"><b>ব্যতিক্রম মনে রাখুন:</b> কক্সবাজারের উখিয়া–টেকনাফে ISCG/UNHCR/IOM-এর সাইট-লেভেল জিওডেটা দেশের <b>সবচেয়ে আধুনিক ও ঘন-আপডেটেড</b>। কিন্তু সেটা দুই উপজেলায় কেন্দ্রীভূত — পুরো জেলাব্যাপী সমান না। তাই “একটি জেলা, সব ডেটা” প্রশ্নে ঢাকাই এগিয়ে।</div>
+    </section>
+
+    <section class="card">
+      <div class="ctitle"><i></i>মানদণ্ড প্রোফাইল · <span id="radarName" style="color:var(--jute);letter-spacing:0;font-family:var(--bn);font-size:12px;text-transform:none">ঢাকা</span></div>
+      <div class="radarwrap"><svg id="radar" viewBox="0 0 264 236"></svg></div>
+      <div class="critlist" id="critList"></div>
+    </section>
+
+    <section class="card insp" id="inspector">
+      <div class="ctitle"><i></i>হেক্স ইন্সপেক্টর</div>
+      <div id="inspBody"></div>
+    </section>
+  </aside>
+
+  <!-- STAGE -->
+  <section class="stage" id="stage">
+    <canvas id="map"></canvas>
+    <div class="vig"></div><div class="scan"></div>
+    <div class="renderbar" id="renderbar"></div>
+    <div class="modelnote">মডেলড ভিজ্যুয়ালাইজেশন · জ্যামিতি আনুমানিক</div>
+
+    <div class="hud tl" id="hudTL"></div>
+    <div class="hud tr">
+      <svg class="compass" viewBox="0 0 44 44" fill="none">
+        <circle cx="22" cy="22" r="18" stroke="#22423a" stroke-width="1"/>
+        <path d="M22 5v5M22 34v5M5 22h5M34 22h5" stroke="#5f7a72" stroke-width="1"/>
+        <path d="M22 8l4 13-4-3-4 3z" fill="#e2503c"/><path d="M22 36l-4-13 4 3 4-3z" fill="#2fd6c2"/>
+        <g id="sunRay"><circle cx="22" cy="4" r="3" fill="#f0b23d"/></g>
+        <text x="22" y="24.5" font-size="7" fill="#8ea9a0" text-anchor="middle" font-family="monospace">N</text>
+      </svg>
+      <div id="hudSun"></div>
+    </div>
+    <div class="hud bl" id="hudScale"></div>
+    <div class="hud br">টেনে সরান · স্ক্রলে জুম · হেক্সে ক্লিক করে ডেটা দেখুন<br>কীবোর্ড: ← ↑ → ↓ · +/− · R রিসেট · Space টাইমল্যাপ্স</div>
+
+    <div class="layerchips" id="layerChips"></div>
+    <div class="zoomctl">
+      <button class="zbtn" id="zin">+</button>
+      <button class="zbtn" id="zout">−</button>
+      <button class="zbtn" id="zfit" title="পুরো জেলা">⤢</button>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="tooltip" id="tip"></div>
+
+    <div class="boot" id="boot">
+      <div class="bootin">
+        <svg class="hexspin" viewBox="0 0 40 40" fill="none"><path d="M20 3l14.7 8.5v17L20 37 5.3 28.5v-17z" stroke="#17b3a3" stroke-width="1.4"/><path d="M6 25c6-1 7-9 13-9s8 7 15 5" stroke="#35c6f4" stroke-width="2" stroke-linecap="round"/></svg>
+        <h4>ঢাকা জেলার ডেটা ফিল্ড তৈরি হচ্ছে</h4>
+        <p id="bootMsg">ইনিশিয়ালাইজ…</p>
+        <div class="bootbar"><i id="bootBar"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT : CONTROL DECK -->
+  <aside class="right">
+    <div class="deckhead"><b>কন্ট্রোল ডেক</b><span>LIVE</span></div>
+    <div class="deck" id="deck"></div>
+  </aside>
+</main>
+
+<section class="prov" id="sources">
+  <div class="provhead">
+    <div>
+      <h3>সোর্স প্রোভেন্যান্স ও <em>গ্যাপ রিপোর্ট</em></h3>
+      <p>প্রতিটি লেয়ার কোথা থেকে এসেছে, কোন ফরম্যাটে আছে, আর এই আর্টিফ্যাক্টে সেটা আসলে মাপা না মডেলড — সব খোলা করে লেখা। লুকানো অনুমান নেই।</p>
+    </div>
+    <div class="disc"><b>সততা-নোট:</b> এটি একটি ভিজ্যুয়ালাইজেশন প্রোটোটাইপ। নদী/রাস্তা/সীমানার জ্যামিতি হাতে-ডিজিটাইজড আনুমানিক (±৩০০ মি), ভূমি-আচ্ছাদন ও উচ্চতা প্রসিডিউরাল প্রক্সি, হেক্স-মান মডেলড। অফিসিয়াল সংখ্যা বসাতে হলে আলাদা ভেরিফিকেশন পাইপলাইন চালাতে হবে।</div>
+  </div>
+  <div class="tablewrap">
+    <table><thead><tr><th>লেয়ার</th><th>প্রকৃত সোর্স</th><th>ফরম্যাট</th><th>এই বিল্ডে স্ট্যাটাস</th><th>নোট</th></tr></thead>
+    <tbody id="provBody"></tbody></table>
+  </div>
+  <div class="gapgrid" id="gapGrid"></div>
+</section>
+
+<footer>
+  <p><b>ঢাকা জেলা · জীবন্ত অ্যাটলাস</b> — একটি একক-ফাইল ইন্টারঅ্যাক্টিভ রেন্ডার। কোনো এক্সটার্নাল টাইল, API কী বা নেটওয়ার্ক কল ছাড়াই চলে।<br>
+  ডেটা-লাইসেন্স রেফারেন্স: OSM © OpenStreetMap contributors (ODbL) · WorldPop / ESA WorldCover (CC-BY) · geoBoundaries (CC-BY) · BBS Census 2022 · VIIRS EOG VNL।<br>
+  রেন্ডার: Canvas 2D · প্রসিডিউরাল টেরেইন + ডাইনামিক লাইটিং পাস · লক্ষ্য ৬০ fps</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ══════════════════════════════════════════════════════════════
+   ১ · ভূগোল ও ডেটা (হাতে-ডিজিটাইজড আনুমানিক জ্যামিতি)
+   ══════════════════════════════════════════════════════════════ */
+const GEO={lon0:89.80,lon1:90.60,lat0:23.42,lat1:24.06};
+const KMX=111.32*Math.cos(23.74*Math.PI/180), KMY=110.9;
+const WK=(GEO.lon1-GEO.lon0)*KMX, HK=(GEO.lat1-GEO.lat0)*KMY;
+const W=(lon,lat)=>({x:(lon-GEO.lon0)*KMX,y:(GEO.lat1-lat)*KMY});
+const G=(x,y)=>({lon:GEO.lon0+x/KMX,lat:GEO.lat1-y/KMY});
+const DISTRICT_POP=14700000;
+
+const DISTRICT=[
+ [89.98,24.02],[90.06,24.05],[90.14,24.04],[90.21,24.02],[90.27,23.98],[90.31,23.94],
+ [90.35,23.91],[90.39,23.895],[90.425,23.875],[90.445,23.83],[90.468,23.785],[90.492,23.745],
+ [90.512,23.705],[90.498,23.668],[90.462,23.638],[90.418,23.608],[90.362,23.582],[90.305,23.548],
+ [90.245,23.512],[90.170,23.487],[90.095,23.482],[90.022,23.503],[89.962,23.545],[89.918,23.600],
+ [89.888,23.663],[89.872,23.728],[89.868,23.792],[89.888,23.858],[89.922,23.925],[89.955,23.982]
+];
+const RIVERS=[
+ {n:'পদ্মা',w:2.10,p:[[89.820,23.660],[89.900,23.600],[89.990,23.545],[90.090,23.500],[90.200,23.470],[90.320,23.452],[90.450,23.442]]},
+ {n:'ধলেশ্বরী',w:.52,p:[[89.880,23.820],[89.950,23.780],[90.020,23.730],[90.080,23.680],[90.150,23.640],[90.230,23.622],[90.320,23.620],[90.400,23.636],[90.470,23.652]]},
+ {n:'বুড়িগঙ্গা',w:.30,p:[[90.348,23.735],[90.372,23.722],[90.395,23.711],[90.415,23.702],[90.437,23.690],[90.455,23.672],[90.472,23.655]]},
+ {n:'তুরাগ',w:.23,p:[[90.398,23.932],[90.386,23.895],[90.370,23.860],[90.352,23.825],[90.343,23.790],[90.340,23.760],[90.348,23.735]]},
+ {n:'বালু',w:.18,p:[[90.470,23.902],[90.478,23.860],[90.482,23.820],[90.487,23.780],[90.492,23.740],[90.500,23.706]]},
+ {n:'শীতলক্ষ্যা',w:.34,p:[[90.545,23.932],[90.540,23.870],[90.535,23.810],[90.530,23.750],[90.522,23.700],[90.515,23.650]]},
+ {n:'বংশী',w:.17,p:[[90.128,24.042],[90.150,23.990],[90.175,23.940],[90.205,23.900],[90.240,23.870],[90.280,23.856],[90.320,23.870],[90.360,23.882]]},
+ {n:'কালিগঙ্গা',w:.14,p:[[90.020,23.730],[90.060,23.690],[90.100,23.650],[90.130,23.600],[90.152,23.558]]},
+ {n:'ইছামতি',w:.11,p:[[89.998,23.622],[90.030,23.580],[90.060,23.540],[90.090,23.498]]}
+];
+const ROADS=[
+ {n:'এয়ারপোর্ট রোড',c:'art',p:[[90.412,23.752],[90.402,23.790],[90.399,23.843]]},
+ {n:'N3 ঢাকা–ময়মনসিংহ',c:'hwy',p:[[90.399,23.843],[90.400,23.885],[90.404,23.930],[90.410,24.005]]},
+ {n:'N4 ঢাকা–টাঙ্গাইল',c:'hwy',p:[[90.386,23.775],[90.360,23.780],[90.343,23.783],[90.323,23.786],[90.270,23.830],[90.245,23.865],[90.180,23.900],[90.080,23.932]]},
+ {n:'N5 ঢাকা–মানিকগঞ্জ',c:'hwy',p:[[90.323,23.786],[90.270,23.760],[90.200,23.735],[90.120,23.720],[90.020,23.700],[89.930,23.688]]},
+ {n:'N2 ঢাকা–সিলেট',c:'hwy',p:[[90.425,23.745],[90.470,23.740],[90.520,23.746],[90.585,23.762]]},
+ {n:'N8 ঢাকা–মাওয়া',c:'hwy',p:[[90.410,23.705],[90.400,23.680],[90.380,23.640],[90.360,23.590],[90.330,23.530],[90.300,23.468]]},
+ {n:'সাভার–ধামরাই',c:'art',p:[[90.245,23.865],[90.150,23.900],[90.060,23.928]]},
+ {n:'কেরানীগঞ্জ–দোহার',c:'art',p:[[90.360,23.662],[90.250,23.622],[90.150,23.601],[90.050,23.578]]},
+ {n:'নবাবগঞ্জ–দোহার',c:'art',p:[[90.152,23.662],[90.100,23.600],[90.062,23.540]]},
+ {n:'এলিভেটেড এক্সপ্রেসওয়ে',c:'exp',p:[[90.400,23.843],[90.408,23.800],[90.412,23.760],[90.422,23.735]]},
+ {n:'আশুলিয়া করিডোর',c:'art',p:[[90.276,23.915],[90.310,23.900],[90.345,23.880],[90.372,23.858]]},
+ {n:'সাভার–কেরানীগঞ্জ',c:'art',p:[[90.250,23.845],[90.268,23.790],[90.290,23.730],[90.320,23.686]]},
+ {n:'ডেমরা–কাঁচপুর',c:'art',p:[[90.432,23.716],[90.470,23.716],[90.505,23.720],[90.545,23.726]]},
+ {n:'ধামরাই–নবাবগঞ্জ',c:'rr',p:[[90.060,23.928],[90.075,23.860],[90.100,23.790],[90.140,23.720],[90.152,23.662]]},
+ {n:'সাভার–আশুলিয়া',c:'rr',p:[[90.245,23.865],[90.276,23.915]]},
+ {n:'কেরানীগঞ্জ লিংক',c:'rr',p:[[90.352,23.716],[90.352,23.690],[90.360,23.662]]}
+];
+const RAILS=[
+ {n:'MRT-৬',t:'mrt',p:[[90.398,23.872],[90.396,23.840],[90.393,23.807],[90.386,23.780],[90.393,23.760],[90.404,23.745],[90.416,23.732]]},
+ {n:'ঢাকা–জয়দেবপুর রেল',t:'rail',p:[[90.415,23.735],[90.408,23.790],[90.402,23.860],[90.404,23.925]]},
+ {n:'ঢাকা–নারায়ণগঞ্জ রেল',t:'rail',p:[[90.415,23.720],[90.450,23.690],[90.500,23.650]]}
+];
+const URBAN=[
+ [90.400,23.750,1.00,6.4],[90.408,23.712,1.00,2.6],[90.365,23.805,.92,3.0],[90.398,23.870,.80,2.4],
+ [90.412,23.792,.86,2.6],[90.358,23.765,.86,2.2],[90.258,23.855,.70,2.6],[90.320,23.895,.62,3.0],
+ [90.276,23.915,.72,1.8],[90.360,23.690,.70,3.0],[90.055,23.920,.44,1.6],[90.155,23.660,.40,1.4],
+ [90.060,23.580,.36,1.3],[90.404,23.905,.76,2.2],[90.500,23.640,.82,2.6],[90.362,23.727,.82,1.2],
+ [90.372,23.712,.92,1.0],[90.480,23.720,.60,1.6],[90.425,23.775,.86,2.0],[90.430,23.712,.86,1.6]
+];
+const RIDGES=[[90.240,23.900,19,8.2],[90.100,23.950,14,7.0],[90.300,23.830,10,5.0],[90.160,23.700,8,5.2],[90.400,23.782,6,4.0],[90.020,23.860,9,5.0]];
+const FLOODA=[[90.310,23.900,.85,4.5],[90.290,23.870,.7,3.5],[90.120,23.975,.8,4],[90.370,23.650,.75,4],[90.050,23.520,.9,4.5],[90.130,23.620,.7,3.5],[90.230,23.610,.65,4]];
+const PLACES=[
+ {n:'ঢাকা মহানগর',e:'Dhaka Metro',lon:90.400,lat:23.755,k:'city',z:2.0},
+ {n:'সাভার',e:'Savar',lon:90.258,lat:23.855,k:'town',z:3.0},
+ {n:'আশুলিয়া',e:'Ashulia',lon:90.320,lat:23.895,k:'town',z:3.2},
+ {n:'ধামরাই',e:'Dhamrai',lon:90.055,lat:23.920,k:'town',z:3.2},
+ {n:'কেরানীগঞ্জ',e:'Keraniganj',lon:90.360,lat:23.685,k:'town',z:2.8},
+ {n:'নবাবগঞ্জ',e:'Nawabganj',lon:90.155,lat:23.660,k:'town',z:3.2},
+ {n:'দোহার',e:'Dohar',lon:90.060,lat:23.580,k:'town',z:3.2},
+ {n:'মিরপুর',e:'Mirpur',lon:90.365,lat:23.805,k:'sub',z:3.6},
+ {n:'উত্তরা',e:'Uttara',lon:90.398,lat:23.870,k:'sub',z:3.8},
+ {n:'গুলশান–বনানী',e:'Gulshan',lon:90.412,lat:23.792,k:'sub',z:3.8},
+ {n:'পুরান ঢাকা',e:'Old Dhaka',lon:90.406,lat:23.712,k:'sub',z:3.8},
+ {n:'কামরাঙ্গীরচর',e:'Kamrangirchar',lon:90.372,lat:23.712,k:'sub',z:4.2},
+ {n:'হাজারীবাগ',e:'Hazaribagh',lon:90.362,lat:23.727,k:'sub',z:4.2},
+ {n:'ডেমরা',e:'Demra',lon:90.480,lat:23.720,k:'sub',z:3.6},
+ {n:'গাবতলী',e:'Gabtoli',lon:90.343,lat:23.783,k:'sub',z:4.0},
+ {n:'আমিনবাজার',e:'Aminbazar',lon:90.323,lat:23.786,k:'sub',z:4.0}
+];
+const LANDMARKS=[
+ {n:'জাতীয় সংসদ ভবন',lon:90.3786,lat:23.7626,i:'★'},
+ {n:'লালবাগ কেল্লা',lon:90.3866,lat:23.7190,i:'◆'},
+ {n:'আহসান মঞ্জিল',lon:90.4060,lat:23.7085,i:'◆'},
+ {n:'শাহজালাল আন্তর্জাতিক বিমানবন্দর',lon:90.4004,lat:23.8433,i:'✈'},
+ {n:'জাতীয় স্মৃতিসৌধ',lon:90.2540,lat:23.9096,i:'★'},
+ {n:'জাহাঙ্গীরনগর বিশ্ববিদ্যালয়',lon:90.2680,lat:23.8820,i:'▲'},
+ {n:'ঢাকা বিশ্ববিদ্যালয়',lon:90.4000,lat:23.7340,i:'▲'},
+ {n:'বুয়েট',lon:90.3925,lat:23.7267,i:'▲'},
+ {n:'ঢাকা EPZ (গণকবাড়ি)',lon:90.2760,lat:23.9150,i:'⬢'},
+ {n:'সদরঘাট টার্মিনাল',lon:90.4090,lat:23.7060,i:'⚓'},
+ {n:'হাতিরঝিল',lon:90.4110,lat:23.7500,i:'≈'},
+ {n:'ধামরাই রথ',lon:90.0500,lat:23.9200,i:'◆'}
+];
+const CONTEXT=[{n:'গাজীপুর',lon:90.44,lat:23.98},{n:'নারায়ণগঞ্জ',lon:90.54,lat:23.63},{n:'মানিকগঞ্জ',lon:89.86,lat:23.86},
+ {n:'মুন্সিগঞ্জ',lon:90.50,lat:23.53},{n:'টাঙ্গাইল',lon:90.05,lat:24.05},{n:'রাজবাড়ী',lon:89.90,lat:23.55},{n:'ফরিদপুর',lon:90.02,lat:23.45}];
+const UPAZILA=[{n:'ঢাকা মহানগর',lon:90.400,lat:23.760,w:1.35},{n:'সাভার',lon:90.270,lat:23.870,w:1.15},
+ {n:'ধামরাই',lon:90.070,lat:23.930,w:1.05},{n:'কেরানীগঞ্জ',lon:90.360,lat:23.670,w:1.05},
+ {n:'নবাবগঞ্জ',lon:90.150,lat:23.650,w:1.0},{n:'দোহার',lon:90.040,lat:23.570,w:1.0}];
+
+const CRIT=[
+ {k:'শুমারি',c:'#17b3a3'},{k:'OSM',c:'#8fd44c'},{k:'স্যাটেলাইট',c:'#35c6f4'},{k:'GIS পোর্টাল',c:'#f0b23d'},
+ {k:'ফেসিলিটি',c:'#f0468c'},{k:'পরিবহন',c:'#6b6bd6'},{k:'পরিবেশ',c:'#e2503c'},{k:'গবেষণা',c:'#e0c089'}];
+const DISTRICTS=[
+ {n:'ঢাকা',e:'DHAKA',s:[95,98,96,88,92,95,90,99],why:'রাজধানী-কেন্দ্রিক সব স্তর একসাথে: RAJUK DAP ভূমি-ব্যবহার, WASA, MRT-৬/এক্সপ্রেসওয়ে লাইন, সর্বোচ্চ OSM ঘনত্ব, DoE+CASE বায়ু মনিটর, সর্বোচ্চ গবেষণা কভারেজ। পাঁচ উপজেলা + মহানগর — সবখানেই কভারেজ।'},
+ {n:'কক্সবাজার',e:"COX'S BAZAR",s:[78,74,82,96,90,60,74,92],why:'উখিয়া–টেকনাফে ISCG/UNHCR/IOM সাইট-লেভেল ডেটা — দেশের সবচেয়ে আধুনিক, ঘন-আপডেটেড ওপেন জিওডেটা। কিন্তু জেলার其余 উপজেলায় কভারেজ অনেক পাতলা।'},
+ {n:'চট্টগ্রাম',e:'CHATTOGRAM',s:[82,80,85,72,78,88,70,76],why:'বন্দর ও শিল্প-করিডোরের কারণে পরিবহন ও লজিস্টিক ডেটা ভালো, CDA-র কিছু GIS। পাহাড়ি উপজেলাগুলোতে ফাঁক।'},
+ {n:'গাজীপুর',e:'GAZIPUR',s:[80,84,88,66,74,80,62,72],why:'RMG ফ্যাক্টরি ঘনত্ব + Open Supply Hub-এ ভালো কভারেজ, GHSL/VIIRS সিগন্যাল প্রবল। সরকারি GIS পোর্টাল দুর্বল।'},
+ {n:'নারায়ণগঞ্জ',e:'NARAYANGANJ',s:[78,80,86,60,70,76,58,66],why:'শহর-ঘন, নদী-বন্দর ও শিল্প ডেটা আছে; কিন্তু উপজেলা-লেভেল পরিসংখ্যান বিক্ষিপ্ত।'},
+ {n:'খুলনা',e:'KHULNA',s:[74,70,72,58,68,66,54,64],why:'সুন্দরবন ও উপকূলীয় গবেষণার কারণে পরিবেশ-ডেটা তুলনামূলক ভালো; লবণাক্ততা মনিটরিং আছে, তবে অসম।'},
+ {n:'সিলেট',e:'SYLHET',s:[72,68,70,54,66,64,50,62],why:'হাওর ও চা-বাগান নিয়ে নির্দিষ্ট গবেষণা-ডেটাসেট আছে; সামগ্রিক অবকাঠামো ডেটা মাঝারি।'},
+ {n:'রাজশাহী',e:'RAJSHAHI',s:[72,66,68,56,66,62,48,60],why:'বরেন্দ্র অঞ্চলের কৃষি ও ভূগর্ভস্থ পানি ডেটা ভালো, কিন্তু শহর-বহির্ভূত আধুনিক জিওডেটা কম।'}
+];
+DISTRICTS.forEach(d=>d.score=Math.round(d.s.reduce((a,b)=>a+b,0)/8));
+DISTRICTS.sort((a,b)=>b.score-a.score);
+DISTRICTS[1].why=DISTRICTS[1].why.replace('其余','বাকি');
+
+const PROV=[
+ ['প্রশাসনিক সীমানা','geoBoundaries API · GADM 4.1 · HDX COD-AB','GeoJSON','approx','এই ভিউতে হাতে-ডিজিটাইজড আউটলাইন; উপজেলা সীমা থিসেন-আনুমানিক।'],
+ ['জনসংখ্যা','BBS Population & Housing Census 2022 + WorldPop 100m','PDF + GeoTIFF','anchor','জেলা মোট ≈১৪.৭ মিলিয়নে অ্যাঙ্কর করা; হেক্স-লেভেল বণ্টন সম্পূর্ণ মডেলড।'],
+ ['ভূমি আচ্ছাদন','ESA WorldCover 10m · Esri/Impact Observatory LULC','GeoTIFF','model','এখানে প্রসিডিউরাল পার্সেল-মোজাইক প্রক্সি ব্যবহৃত।'],
+ ['উচ্চতা','Copernicus DEM GLO-30 · SRTM','GeoTIFF','model','মধুপুর/ভাওয়াল ট্র্যাক্ট অ্যাঙ্কর + নয়েজ; ২–৩০ মি রেঞ্জ।'],
+ ['নদী হাইড্রোলজি','HydroRIVERS · BWDB · HydroSHEDS','GPKG / PDF','approx','পলিলাইন ±৩০০ মি; প্রস্থ আনুমানিক, ঋতু-গুণক প্রয়োগ করা।'],
+ ['রাস্তা ও রেল','OpenStreetMap (Geofabrik BD extract)',' .pbf','approx','শুধু প্রধান করিডোর (N2/N3/N4/N5/N8, MRT-৬, এক্সপ্রেসওয়ে)।'],
+ ['অর্থনীতি / উৎপাদন','VIIRS EOG VNL · BBEA · BBS জেলা হিসাব','GeoTIFF / PDF','model','উপজেলা-লেভেল GDP প্রকাশিত নেই → নাইট-লাইট প্রক্সি মডেল।'],
+ ['বন্যা ঝুঁকি','FFWC গেজ · Dartmouth Flood Observatory','gauge / TIFF','model','উচ্চতা + নদী-দূরত্ব + ঋতু দিয়ে তৈরি ঝুঁকি সূচক।'],
+ ['শিল্প ও EPZ','Open Supply Hub · BEPZA · BEZA','CSV / PDF','gap','এই বিল্ডে ফ্যাক্টরি পয়েন্ট লেয়ার নেই; DEPZ শুধু ল্যান্ডমার্ক হিসেবে।'],
+ ['বায়ুমান','DoE CAMS · CASE প্রকল্প মনিটর','station CSV','gap','স্টেশন-লেভেল PM2.5 এই আর্টিফ্যাক্টে যুক্ত করা হয়নি।'],
+ ['হেক্স গ্রিড','স্থানীয় ষড়ভুজ টেসেলেশন (H3 res-৮ স্কেল)','in-memory','model','প্রকৃত H3 ইনডেক্সিং নয় — সমান-ক্ষেত্রফল (~০.৭৪ কিমি²) লোকাল গ্রিড।']
+];
+const GAPS=[
+ {t:'উপজেলা GDP অনুপস্থিত',d:'বাংলাদেশে উপজেলা-লেভেল GDP-র নির্ভরযোগ্য মেশিন-রিডেবল সিরিজ নেই। তাই অর্থনৈতিক লেয়ার VIIRS নাইট-লাইট প্রক্সি — এটাকে “GDP” বলা যাবে না।',fix:false},
+ {t:'BBS টেবিল PDF-এ',d:'সেন্সাস ও LFS-এর উপজেলা টেবিল PDF। ট্যাবুলার করতে টেবিল-এক্সট্রাকশন + ম্যানুয়াল যাচাই লাগবে; এই বিল্ডে করা হয়নি।',fix:false},
+ {t:'জ্যামিতি হাতে-ডিজিটাইজড',d:'নদী, রাস্তা ও সীমানা স্ক্রিন-স্কেল আনুমানিক। পরিমাপ-নির্ভর কোনো কাজে এই আউটলাইন ব্যবহার করা যাবে না।',fix:false},
+ {t:'হেক্স-মান মডেলড',d:'প্রতিটি হেক্সের জনসংখ্যা/রাতের আলো/বন্যা-ঝুঁকি ফিল্ড থেকে গণনা করা, জেলা মোটে ক্যালিব্রেট করা — মাপা মান নয়।',fix:false},
+ {t:'যাচযোগ্য প্রোভেন্যান্স',d:'প্রতিটি লেয়ারের সোর্স, ফরম্যাট ও স্ট্যাটাস উপরের টেবিলে খোলা। কোনো মান “অফিসিয়াল” দাবি করা হয়নি।',fix:true},
+ {t:'রানটাইম স্থিতিশীলতা',d:'একক rAF লুপ, রেজোলিউশন ক্যাপ, ক্যাশড অ্যালবেডো + লাইটিং পাস; প্যান/জুমে পুরনো ক্যাশ ট্রান্সফর্ম হয়ে দেখায়, তারপর ক্রিস্প রি-রেন্ডার।',fix:true}
+];
+
+/* ══════════════════════════════════════════════════════════════
+   ২ · ইউটিলিটি
+   ══════════════════════════════════════════════════════════════ */
+const cl=(v,a,b)=>v<a?a:v>b?b:v;
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ss=(e0,e1,x)=>{const t=cl((x-e0)/(e1-e0),0,1);return t*t*(3-2*t)};
+function h2(x,y,s){let n=Math.imul(x|0,374761393)^Math.imul(y|0,668265263)^Math.imul(s|0,362437);
+  n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967295;}
+function vn(x,y,s){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi;
+  const u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
+  const a=h2(xi,yi,s),b=h2(xi+1,yi,s),c=h2(xi,yi+1,s),d=h2(xi+1,yi+1,s);
+  return (a+(b-a)*u)*(1-v)+(c+(d-c)*u)*v;}
+function fbm(x,y,s,o){let f=0,a=.5,n=0;for(let i=0;i<o;i++){f+=a*vn(x,y,s+i*31);n+=a;x*=2.03;y*=2.01;a*=.5}return f/n}
+function dseg(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy;
+  let t=L>0?((px-ax)*dx+(py-ay)*dy)/L:0;t=t<0?0:t>1?1:t;
+  const qx=ax+t*dx-px,qy=ay+t*dy-py;return Math.sqrt(qx*qx+qy*qy);}
+function pip(x,y,poly){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+  const xi=poly[i].x,yi=poly[i].y,xj=poly[j].x,yj=poly[j].y;
+  if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c;}return c;}
+const BND=DISTRICT.map(p=>W(p[0],p[1]));
+const RIVW=RIVERS.map(r=>({n:r.n,w:r.w,p:r.p.map(q=>W(q[0],q[1]))}));
+const RDW=ROADS.map(r=>({n:r.n,c:r.c,p:r.p.map(q=>W(q[0],q[1]))}));
+const RLW=RAILS.map(r=>({n:r.n,t:r.t,p:r.p.map(q=>W(q[0],q[1]))}));
+const URBW=URBAN.map(u=>{const w=W(u[0],u[1]);return{x:w.x,y:w.y,a:u[2],r:u[3]}});
+const RIDW=RIDGES.map(u=>{const w=W(u[0],u[1]);return{x:w.x,y:w.y,a:u[2],r:u[3]}});
+const FLDW=FLOODA.map(u=>{const w=W(u[0],u[1]);return{x:w.x,y:w.y,a:u[2],r:u[3]}});
+const PLW=PLACES.map(p=>{const w=W(p.lon,p.lat);return Object.assign({},p,{x:w.x,y:w.y})});
+const LMW=LANDMARKS.map(p=>{const w=W(p.lon,p.lat);return Object.assign({},p,{x:w.x,y:w.y})});
+const UPW=UPAZILA.map(p=>{const w=W(p.lon,p.lat);return Object.assign({},p,{x:w.x,y:w.y})});
+const bn=n=>String(n).replace(/[0-9]/g,d=>'০১২৩৪৫৬৭৮৯'[+d]);
+const nf=n=>n.toLocaleString('en-US');
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');
+  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2300);}
+
+/* ══════════════════════════════════════════════════════════════
+   ৩ · স্টেট
+   ══════════════════════════════════════════════════════════════ */
+const S={
+  mode:'satellite', quality:'balanced', relief:1.25, seed:1337,
+  hour:16.4, timelapse:false, tspeed:0.35, season:'monsoon',
+  haze:.34, clouds:.55, rain:.5,
+  riverMul:1.0, floodAmt:.75,
+  layer:'none', hexOn:true, hexOpacity:.42, hexRes:8,
+  buildings:.72, roads:true, labels:true, traffic:true, glints:true,
+  sound:true, volume:.5
+};
+const DEF=Object.assign({},S);
+const view={cx:WK/2,cy:HK/2,zoom:1};
+const SEASON={
+  pre:{n:'প্রি-মনসুন (বৈশাখ)',crop:[104,120,58],turb:.25,day:12.9,decl:10,flood:.16,haze:.30,cloud:.35},
+  monsoon:{n:'বর্ষা (আষাঢ়–ভাদর)',crop:[70,112,50],turb:.85,day:13.5,decl:21,flood:1.0,haze:.42,cloud:.9},
+  post:{n:'পোস্ট-মনসুন (কার্তিক)',crop:[172,148,76],turb:.50,day:11.6,decl:-5,flood:.5,haze:.26,cloud:.4},
+  winter:{n:'শীত (পৌষ)',crop:[126,126,74],turb:.12,day:10.7,decl:-20,flood:.06,haze:.5,cloud:.2}
+};
+const LAYERS={
+  none:{n:'কোনো লেয়ার নেই',c:'#5f7a72',u:''},
+  pop:{n:'জনসংখ্যা ঘনত্ব',c:'#f0468c',u:'জন / কিমি²',ramp:['#0b2b33','#12595c','#2f8f5b','#a8c33a','#f0a63a','#e2503c','#f0468c'],stops:[0,2000,6000,15000,35000,70000,120000]},
+  night:{n:'অর্থনৈতিক তীবতা',c:'#f0b23d',u:'nW/cm²/sr (প্রক্সি)',ramp:['#0a1030','#1d2a6b','#3f4fb5','#7a63d8','#c05ec0','#f58a4b','#ffe9a8'],stops:[0,3,7,14,24,38,60]},
+  flood:{n:'বন্যা ঝুঁকি',c:'#35c6f4',u:'% সম্ভাবনা',ramp:['#12303a','#1c6b8c','#2fa8e0','#7fd4f0','#f2b33d','#e2503c'],stops:[0,20,40,60,80,100]},
+  elev:{n:'উচ্চতা',c:'#8fd44c',u:'মিটার (MSL)',ramp:['#1d3b2a','#3f7a3a','#8fae4a','#d9c46a','#c98b4b','#8f5a3c'],stops:[2,6,10,16,22,30]},
+  land:{n:'ভূমি আচ্ছাদন',c:'#2fd6c2',u:'শ্রেণি',cat:[['#2fa8e0','জল'],['#7fd44c','ফসল'],['#2e7d4f','বন/বাগান'],['#c0a98f','নগর'],['#6fb3a0','জলাভূমি'],['#e0c089','চর/বালি']]},
+  transport:{n:'পরিবহন প্রবেশ্যতা',c:'#6b6bd6',u:'সড়ক-নৈকট্য সূচক',ramp:['#101a3a','#26307a','#4b5bd6','#8f7ae0','#e0a0d0','#ffd9a1'],stops:[0,20,40,60,80,100]}
+};
+const HEXR={7:1.410,8:0.5325,9:0.2012};
+
+/* ══════════════════════════════════════════════════════════════
+   ৪ · ফিল্ড
+   ══════════════════════════════════════════════════════════════ */
+const FW=384, FH=Math.round(FW*HK/WK);
+const F={};
+['inside','rdist','rnear','water','road','urban','elev','gx','gy','crop','forest','pop','night','flood','warp'].forEach(k=>F[k]=new Float32Array(FW*FH));
+F.upz=new Uint8Array(FW*FH);
+const cellW=WK/(FW-1), cellH=HK/(FH-1);
+function samp(a,fu,fv){
+  let i=fu|0,j=fv|0; if(i<0)i=0; if(i>FW-2)i=FW-2; if(j<0)j=0; if(j>FH-2)j=FH-2;
+  const tx=fu-i,ty=fv-j,o=j*FW+i;
+  const a0=a[o],a1=a[o+1],a2=a[o+FW],a3=a[o+FW+1];
+  return (a0+(a1-a0)*tx)*(1-ty)+(a2+(a3-a2)*tx)*ty;
+}
+function fieldAt(x,y,k){return samp(F[k],x/WK*(FW-1),y/HK*(FH-1));}
+function rebuildWater(){
+  const m=S.riverMul;
+  for(let i=0;i<FW*FH;i++){const d=F.rdist[i],w=F.rnear[i]*m;
+    F.water[i]=w>0?cl((w-d)/(w*.85),0,1):0;}
+}
+let tasks=[],taskTotal=0,bootDone=false;
+function push(label,fn){tasks.push({label,fn});}
+function rowChunks(label,n,per,fn){for(let j=0;j<n;j+=per){const a=j,b=Math.min(n,j+per);push(label,()=>{for(let y=a;y<b;y++)fn(y);});}}
+function queueFields(){
+  tasks=[];
+  rowChunks('জেলা সীমানা র‍্যাস্টরাইজ',FH,48,y=>{
+    for(let i=0;i<FW;i++){const x=i*cellW,yy=y*cellH;F.inside[y*FW+i]=pip(x,yy,BND)?1:0;}
+  });
+  F.rdist.fill(999);F.rnear.fill(0);
+  RIVW.forEach((r,ri)=>{
+    for(let s=0;s<r.p.length-1;s++){
+      const a=r.p[s],b=r.p[s+1];
+      push('নদী: '+r.n,()=>{
+        const pad=r.w*3+2.2;
+        const i0=cl(Math.floor((Math.min(a.x,b.x)-pad)/cellW),0,FW-1),i1=cl(Math.ceil((Math.max(a.x,b.x)+pad)/cellW),0,FW-1);
+        const j0=cl(Math.floor((Math.min(a.y,b.y)-pad)/cellH),0,FH-1),j1=cl(Math.ceil((Math.max(a.y,b.y)+pad)/cellH),0,FH-1);
+        for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){
+          const d=dseg(i*cellW,j*cellH,a.x,a.y,b.x,b.y),o=j*FW+i;
+          if(d<F.rdist[o]){F.rdist[o]=d;F.rnear[o]=r.w;}
+        }
+      });
+    }
+  });
+  push('জল-মাস্ক',rebuildWater);
+  F.road.fill(99);
+  RDW.forEach(r=>{
+    push('সড়ক: '+r.n,()=>{
+      const pad=2.0;
+      for(let s=0;s<r.p.length-1;s++){const a=r.p[s],b=r.p[s+1];
+        const i0=cl(Math.floor((Math.min(a.x,b.x)-pad)/cellW),0,FW-1),i1=cl(Math.ceil((Math.max(a.x,b.x)+pad)/cellW),0,FW-1);
+        const j0=cl(Math.floor((Math.min(a.y,b.y)-pad)/cellH),0,FH-1),j1=cl(Math.ceil((Math.max(a.y,b.y)+pad)/cellH),0,FH-1);
+        const wgt=r.c==='hwy'||r.c==='exp'?1:r.c==='art'?.75:.45;
+        for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){
+          const d=dseg(i*cellW,j*cellH,a.x,a.y,b.x,b.y)/wgt,o=j*FW+i;
+          if(d<F.road[o])F.road[o]=d;}
+      }
+    });
+  });
+  push('নগর-ঘনত্ব ফিল্ড',()=>{
+    for(let j=0;j<FH;j++)for(let i=0;i<FW;i++){
+      const x=i*cellW,y=j*cellH;let u=0;
+      for(const s of URBW){const dx=x-s.x,dy=y-s.y,d2=dx*dx+dy*dy;
+        if(d2<s.r*s.r*9)u+=s.a*Math.exp(-d2/(2*s.r*s.r*.36));}
+      const n=fbm(x*.34,y*.34,771,3);
+      u*= .70+n*.62;
+      u+= .22*Math.exp(-F.road[j*FW+i]*1.1);
+      F.urban[j*FW+i]=cl(u,0,1.35);
+    }
+  });
+  rowChunks('উচ্চতা: মধুপুর ট্র্যাক্ট',FH,42,j=>{
+    for(let i=0;i<FW;i++){
+      const x=i*cellW,y=j*cellH;let e=4.6;
+      for(const r of RIDW){const dx=x-r.x,dy=y-r.y,d2=dx*dx+dy*dy;
+        if(d2<r.r*r.r*6)e+=r.a*Math.exp(-d2/(2*r.r*r.r*.45));}
+      e+=fbm(x*.22,y*.22,S.seed,4)*4.4-1.6;
+      e-=5.4*Math.exp(-Math.pow(F.rdist[j*FW+i]/1.05,2));
+      F.elev[j*FW+i]=cl(e,0.4,34);
+      F.warp[j*FW+i]=fbm(x*.55,y*.55,S.seed+13,2);
+    }
+  });
+  push('ঢাল গ্রেডিয়েন্ট',()=>{
+    for(let j=0;j<FH;j++)for(let i=0;i<FW;i++){
+      const a=F.elev[j*FW+Math.max(0,i-1)],b=F.elev[j*FW+Math.min(FW-1,i+1)];
+      const c=F.elev[Math.max(0,j-1)*FW+i],d=F.elev[Math.min(FH-1,j+1)*FW+i];
+      F.gx[j*FW+i]=(b-a)/(2*cellW)/1000;F.gy[j*FW+i]=(d-c)/(2*cellH)/1000;
+    }
+  });
+  rowChunks('ভূমি-আচ্ছাদন ও ঝুঁকি',FH,42,j=>{
+    for(let i=0;i<FW;i++){
+      const o=j*FW+i,x=i*cellW,y=j*cellH;
+      const u=F.urban[o],w=F.water[o],e=F.elev[o],rd=F.rdist[o];
+      const veg=fbm(x*.42,y*.42,S.seed+41,3);
+      let forest=cl((veg-.48)*2.4,0,1)*(1-ss(.28,.62,u));
+      const bhawal=Math.exp(-(Math.pow(x-W(90.255,23.925).x,2)+Math.pow(y-W(90.255,23.925).y,2))/40);
+      forest=cl(forest+bhawal*.55,0,1)*(1-w);
+      F.forest[o]=forest;
+      F.crop[o]=cl((1-forest)*(1-ss(.24,.60,u))*(1-w)*(.72+veg*.5),0,1);
+      const rural=1900+veg*2600;
+      F.pop[o]=Math.pow(cl(u,0,1.3),1.55)*96000+rural*(1-ss(.2,.55,u))*(1-w);
+      let night=Math.pow(cl(u,0,1.3),1.35)*52;
+      night+=Math.exp(-(Math.pow(x-W(90.276,23.915).x,2)+Math.pow(y-W(90.276,23.915).y,2))/6)*22;
+      F.night[o]=cl(night*(1-w*.9),0,70);
+      let fl=ss(9,2.2,e)*.6+Math.exp(-rd*1.1)*.45;
+      for(const f of FLDW){const dx=x-f.x,dy=y-f.y;fl+=f.a*Math.exp(-(dx*dx+dy*dy)/(2*f.r*f.r*.5))*.45;}
+      F.flood[o]=cl(fl*(1-w*.7),0,1);
+      let best=0,bd=1e9;
+      for(let k=0;k<UPW.length;k++){const p=UPW[k],d=Math.hypot(x-p.x,y-p.y)/p.w;if(d<bd){bd=d;best=k;}}
+      F.upz[o]=best;
+    }
+  });
+  taskTotal=tasks.length;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   ৫ · রেন্ডারার
+   ══════════════════════════════════════════════════════════════ */
+const cv=document.getElementById('map'),ctx=cv.getContext('2d',{alpha:false});
+const stage=document.getElementById('stage');
+const R={pw:0,ph:0,dpr:1,albedo:null,work:null,workCtx:null,img:null,built:null,builtCtx:null,
+  hex:null,hexCtx:null,light:null,lightCtx:null,lightImg:null,lw:0,lh:0,
+  cache:null,rendering:false,ry:0,token:0,need:true,buildings:[],bShadow:null,shadowKey:'',
+  hexList:[],hexMap:new Map(),dataCache:new Map(),popScale:1,lastFPS:60};
+function mkCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c;}
+function baseScale(){return Math.min(R.pw/WK,R.ph/HK);}
+function vScale(){return baseScale()*view.zoom;}
+function sx(x){return (x-view.cx)*vScale()+R.pw/2;}
+function sy(y){return (y-view.cy)*vScale()+R.ph/2;}
+function wx(px){return (px-R.pw/2)/vScale()+view.cx;}
+function wy(py){return (py-R.ph/2)/vScale()+view.cy;}
+
+function resize(){
+  const r=stage.getBoundingClientRect();
+  const cap=S.quality==='high'?1.5:S.quality==='balanced'?1.15:0.8;
+  const maxpx=S.quality==='high'?1700:S.quality==='balanced'?1300:960;
+  let dpr=Math.min(window.devicePixelRatio||1,cap);
+  let pw=Math.round(r.width*dpr),ph=Math.round(r.height*dpr);
+  const k=Math.min(1,maxpx/Math.max(pw,ph));pw=Math.max(320,Math.round(pw*k));ph=Math.max(280,Math.round(ph*k));
+  if(pw===R.pw&&ph===R.ph)return false;
+  R.pw=pw;R.ph=ph;cv.width=pw;cv.height=ph;cv.style.width=r.width+'px';cv.style.height=r.height+'px';
+  R.albedo=mkCanvas(pw,ph);R.work=mkCanvas(pw,ph);R.workCtx=R.work.getContext('2d');
+  R.img=R.workCtx.createImageData(pw,ph);
+  R.built=mkCanvas(pw,ph);R.builtCtx=R.built.getContext('2d');
+  R.hex=mkCanvas(pw,ph);R.hexCtx=R.hex.getContext('2d');
+  R.lw=Math.max(80,Math.ceil(pw/4));R.lh=Math.max(70,Math.ceil(ph/4));
+  R.light=mkCanvas(R.lw,R.lh);R.lightCtx=R.light.getContext('2d');R.lightImg=R.lightCtx.createImageData(R.lw,R.lh);
+  R.cache=null;R.need=true;return true;
+}
+function requestRender(){R.need=true;}
+function startRender(){
+  R.need=false;R.rendering=true;R.ry=0;R.token++;
+  R.viewSnap={cx:view.cx,cy:view.cy,s:vScale(),pw:R.pw,ph:R.ph};
+}
+function renderChunk(rows){
+  const d=R.img.data,pw=R.pw,ph=R.ph,vs=R.viewSnap.s;
+  const wx0=view.cx-(pw/2)/vs, wy0=view.cy-(ph/2)/vs, dw=1/vs;
+  const sea=SEASON[S.season], cc=sea.crop, turb=sea.turb;
+  const floodMul=S.floodAmt*sea.flood;
+  const carto=S.mode==='carto', terr=S.mode==='terrain';
+  const y1=Math.min(ph,R.ry+rows);
+  const fuStep=dw/WK*(FW-1), fvStep=dw/HK*(FH-1);
+  const fu0=wx0/WK*(FW-1), fv0=wy0/HK*(FH-1);
+  for(let py=R.ry;py<y1;py++){
+    const wyv=wy0+py*dw, fv=fv0+py*fvStep;
+    let o=py*pw*4;
+    for(let px=0;px<pw;px++,o+=4){
+      const wxv=wx0+px*dw, fu=fu0+px*fuStep;
+      if(fu<-1||fv<-1||fu>FW||fv>FH){d[o]=6;d[o+1]=15;d[o+2]=13;d[o+3]=255;continue;}
+      const w=samp(F.water,fu,fv),u=samp(F.urban,fu,fv),cr0=samp(F.crop,fu,fv),
+            fo=samp(F.forest,fu,fv),el=samp(F.elev,fu,fv),ins=samp(F.inside,fu,fv),
+            fl=samp(F.flood,fu,fv),wp=samp(F.warp,fu,fv),rd=samp(F.rdist,fu,fv);
+      const pi=Math.floor((wxv+wp*1.4)*4.2),pj=Math.floor((wyv+wp*1.1)*4.2);
+      const cid=h2(pi,pj,S.seed);
+      const rowsv=Math.sin((wxv*.82+wyv*.57)*74+cid*31);
+      let r=cc[0]+(cid-.5)*48+rowsv*7, g=cc[1]+(cid-.5)*42+rowsv*9, b=cc[2]+(cid-.5)*26+rowsv*5;
+      r*= .55+cr0*.62; g*= .58+cr0*.56; b*= .55+cr0*.6;
+      if(fo>.05){const cn=vn(wxv*26,wyv*26,S.seed+7),f=Math.min(1,fo*1.55);
+        r+=(30+cn*30-r)*f;g+=(60+cn*44-g)*f;b+=(34+cn*22-b)*f;}
+      if(rd<.55&&w<.35){const t=ss(.55,.06,rd)*(1-w);r+=(182-r)*t*.7;g+=(168-g)*t*.7;b+=(134-b)*t*.7;}
+      const um=ss(.28,.70,u);
+      if(um>.002){
+        const bx=Math.floor(wxv*14+wp*.6),by=Math.floor(wyv*14+wp*.4),bid=h2(bx,by,S.seed+21);
+        const fx=(wxv*14+wp*.6)%1,fy=(wyv*14+wp*.4)%1;
+        const street=(fx<.12||fy<.12)?1:0;
+        let ur=116+bid*46,ug=110+bid*42,ub=102+bid*38;
+        if(bid>.87){ur+=30;ug-=4;ub-=20;}
+        else if(bid<.12){ur-=14;ug+=4;ub+=16;}
+        if(street){ur*=.70;ug*=.70;ub*=.73;}
+        r+=(ur-r)*um;g+=(ug-g)*um;b+=(ub-b)*um;
+      }
+      if(w>.015){const a=ss(.015,.34,w);
+        const wr=lerp(52,20,w)+turb*44, wg=lerp(96,52,w)+turb*30, wb=lerp(100,62,w)+turb*8;
+        r+=(wr-r)*a;g+=(wg-g)*a;b+=(wb-b)*a;}
+      const flm=floodMul*ss(.34,.82,fl)*(1-w)*(el<9?1:0);
+      if(flm>.01){const a=Math.min(.86,flm);r+=(76-r)*a;g+=(92-g)*a;b+=(80-b)*a;}
+      if(terr){const t=cl((el-1)/30,0,1);
+        const st=[[29,59,42],[63,122,58],[143,174,74],[217,196,106],[201,139,75],[143,90,60]];
+        const fi=t*(st.length-1),i0=Math.min(st.length-2,Math.floor(fi)),ft=fi-i0;
+        r=lerp(st[i0][0],st[i0+1][0],ft);g=lerp(st[i0][1],st[i0+1][1],ft);b=lerp(st[i0][2],st[i0+1][2],ft);
+        if(w>.2){r=28;g=72;b=104;}}
+      if(carto){const lum=(r*.3+g*.59+b*.11)/255;
+        r=lerp(r,236,.55)-lum*30;g=lerp(g,240,.55)-lum*24;b=lerp(b,228,.55)-lum*30;
+        if(w>.2){r=150;g=205;b=228;}
+        if(um>.5){r=228;g=214;b=196;}
+        if(fo>.4){r=180;g=210;b=178;}}
+      if(ins<.5){const lum=r*.3+g*.59+b*.11,t=(1-ins)*.74;
+        r=lerp(r,lum*.5+7,t);g=lerp(g,lum*.56+11,t);b=lerp(b,lum*.55+13,t);}
+      const gr=(h2(px,py,S.seed+99)-.5)*7.5;
+      d[o]=cl(r+gr,0,255);d[o+1]=cl(g+gr,0,255);d[o+2]=cl(b+gr,0,255);d[o+3]=255;
+    }
+  }
+  R.workCtx.putImageData(R.img,0,0,R.ry?0:0,R.ry,pw,y1-R.ry);
+  R.ry=y1;
+  const bar=document.getElementById('renderbar');
+  bar.style.opacity='1';bar.style.width=(R.ry/ph*100)+'%';
+  if(R.ry>=ph)finishRender();
+}
+function finishRender(){
+  const a=R.albedo.getContext('2d');a.clearRect(0,0,R.pw,R.ph);a.drawImage(R.work,0,0);
+  R.cache={cx:view.cx,cy:view.cy,s:vScale(),pw:R.pw,ph:R.ph};
+  buildBuildings();buildHexLayer();
+  R.rendering=false;R.shadowKey='';
+  const bar=document.getElementById('renderbar');bar.style.width='100%';
+  setTimeout(()=>{bar.style.opacity='0';bar.style.width='0'},260);
+}
+function cacheTransform(){
+  if(!R.cache)return null;
+  const ns=vScale(),k=ns/R.cache.s;
+  return {k,dx:R.pw/2*(1-k)+(R.cache.cx-view.cx)*ns,dy:R.ph/2*(1-k)+(R.cache.cy-view.cy)*ns,w:R.pw*k,h:R.ph*k};
+}
+function drawCached(c){const t=cacheTransform();if(!t){ctx.fillStyle='#06100e';ctx.fillRect(0,0,R.pw,R.ph);return;}
+  ctx.drawImage(c,t.dx,t.dy,t.w,t.h);}
+
+/* ---- buildings ---- */
+function buildBuildings(){
+  const list=[];const target=Math.round(S.buildings*9000);
+  let tries=0,seed=S.seed+500;
+  const vminx=wx(0),vmaxx=wx(R.pw),vminy=wy(0),vmaxy=wy(R.ph);
+  while(list.length<target&&tries<target*14){
+    tries++;
+    const x=lerp(vminx,vmaxx,h2(tries,1,seed)),y=lerp(vminy,vmaxy,h2(tries,2,seed));
+    if(x<0||y<0||x>WK||y>HK)continue;
+    const u=fieldAt(x,y,'urban'),w=fieldAt(x,y,'water');
+    if(w>.25||u<.30)continue;
+    if(h2(tries,3,seed)>Math.pow(cl(u,0,1),1.7))continue;
+    const big=h2(tries,4,seed);
+    const bw=(.018+big*big*.075)*(.6+u*.7),bh=(.016+h2(tries,5,seed)*.055)*(.6+u*.7);
+    const ang=(h2(Math.floor(x*7),Math.floor(y*7),seed)-.5)*.5;
+    list.push({x,y,w:bw,h:bh,a:ang,t:h2(tries,6,seed),u});
+  }
+  R.buildings=list;
+  const c=R.builtCtx;c.clearRect(0,0,R.pw,R.ph);
+  const buckets=[[],[],[],[],[]];
+  const tones=[[150,142,130],[128,120,110],[164,132,104],[112,116,120],[176,168,152]];
+  for(const b of list){
+    const X=sx(b.x),Y=sy(b.y),s=vScale();
+    const w=b.w*s,h=b.h*s;
+    if(w<.55||h<.55||X<-20||Y<-20||X>R.pw+20||Y>R.ph+20)continue;
+    b.sx=X;b.sy=Y;b.sw=w;b.sh=h;b.vis=true;
+    buckets[Math.min(4,Math.floor(b.t*5))].push(b);
+  }
+  for(let i=0;i<5;i++){
+    if(!buckets[i].length)continue;
+    const p=new Path2D();
+    for(const b of buckets[i]){p.rect(b.sx-b.sw/2,b.sy-b.sh/2,b.sw,b.sh);}
+    const t=tones[i];
+    c.fillStyle=`rgb(${t[0]},${t[1]},${t[2]})`;c.fill(p);
+    if(vScale()>26){c.strokeStyle='rgba(30,26,22,.42)';c.lineWidth=.6;c.stroke(p);}
+  }
+  R.shadowKey='';
+}
+function shadowPath(azDeg,alt){
+  const key=Math.round(azDeg/3)+'_'+Math.round(alt/3)+'_'+view.cx.toFixed(3)+'_'+view.cy.toFixed(3)+'_'+view.zoom.toFixed(3);
+  if(R.shadowKey===key&&R.bShadow)return R.bShadow;
+  const len=cl(2.6/Math.max(.14,Math.tan(Math.max(6,alt)*Math.PI/180)),1.2,13)*(vScale()/34);
+  const az=azDeg*Math.PI/180, ox=-Math.sin(az)*len, oy=Math.cos(az)*len;
+  const p=new Path2D();
+  for(const b of R.buildings){if(!b.vis)continue;
+    const hh=cl(b.u*1.5,.4,2.1);
+    p.rect(b.sx-b.sw/2+ox*hh,b.sy-b.sh/2+oy*hh,b.sw,b.sh);}
+  R.bShadow=p;R.shadowKey=key;return p;
+}
+
+/* ---- hex ---- */
+function hexCenter(q,r,Rr){return{x:Rr*Math.sqrt(3)*(q+r/2),y:Rr*1.5*r};}
+function axial(x,y,Rr){
+  const q=(Math.sqrt(3)/3*x-y/3)/Rr,r=(2/3*y)/Rr;
+  let cx=q,cz=r,cy=-cx-cz;
+  let rx=Math.round(cx),ry=Math.round(cy),rz=Math.round(cz);
+  const dx=Math.abs(rx-cx),dy=Math.abs(ry-cy),dz=Math.abs(rz-cz);
+  if(dx>dy&&dx>dz)rx=-ry-rz;else if(dy>dz)ry=-rx-rz;else rz=-rx-ry;
+  return{q:rx,r:rz};
+}
+function hexData(q,r){
+  const key=q+','+r;const c=R.dataCache.get(key);if(c)return c;
+  const Rr=HEXR[S.hexRes],ctr=hexCenter(q,r,Rr);
+  const fu=ctr.x/WK*(FW-1),fv=ctr.y/HK*(FH-1);
+  const ins=samp(F.inside,fu,fv);
+  const area=2.598*Rr*Rr;
+  const pop=samp(F.pop,fu,fv)*area*R.popScale;
+  const u=samp(F.urban,fu,fv),w=samp(F.water,fu,fv),fo=samp(F.forest,fu,fv),cr=samp(F.crop,fu,fv);
+  const fl=samp(F.flood,fu,fv),el=samp(F.elev,fu,fv),ni=samp(F.night,fu,fu!==undefined?fv:fv),rd=samp(F.road,fu,fv);
+  const sea=SEASON[S.season];
+  const flood=cl(fl*100*(0.42+0.58*sea.flood)*(0.4+S.floodAmt*0.8),0,100);
+  const mixRaw=[w,cr*(1-w),fo*(1-w),ss(.28,.7,u)*(1-w),cl(fl*.6*(1-w-u),0,1),cl((1-cr-fo-u-w)*.5,0,1)];
+  const sum=mixRaw.reduce((a,b)=>a+b,0)||1;
+  const mix=mixRaw.map(v=>v/sum);
+  let bi=0;for(let i=1;i<mix.length;i++)if(mix[i]>mix[bi])bi=i;
+  const ui=Math.round(samp(F.upz,fu,fv));
+  let lm=null,ld=1e9;for(const L of LMW){const d=Math.hypot(ctr.x-L.x,ctr.y-L.y);if(d<ld){ld=d;lm=L;}}
+  const g=G(ctr.x,ctr.y);
+  const o={q,r,key,x:ctr.x,y:ctr.y,area,inside:ins>.5,pop,dens:pop/area,urban:u,water:w,forest:fo,crop:cr,
+    flood,night:ni,elev:el,road:cl(100*Math.exp(-rd*.9),0,100),mix,dom:bi,upz:UPW[cl(ui,0,5)].n,
+    lm:lm.n,lmd:ld,lon:g.lon,lat:g.lat};
+  R.dataCache.set(key,o);return o;
+}
+function computeHexList(){
+  const Rr=HEXR[S.hexRes];R.hexList=[];R.hexMap=new Map();R.dataCache=new Map();
+  const cols=Math.ceil(WK/(Math.sqrt(3)*Rr))+2,rows=Math.ceil(HK/(1.5*Rr))+2;
+  let raw=0;
+  for(let r=-2;r<rows;r++)for(let q=-cols;q<cols;q++){
+    const c=hexCenter(q,r,Rr);
+    if(c.x<-2||c.y<-2||c.x>WK+2||c.y>HK+2)continue;
+    if(!pip(c.x,c.y,BND))continue;
+    R.hexList.push({q,r,x:c.x,y:c.y});raw+=samp(F.pop,c.x/WK*(FW-1),c.y/HK*(FH-1))*2.598*Rr*Rr;
+  }
+  R.popScale=raw>0?DISTRICT_POP/raw:1;
+  for(const h of R.hexList)R.hexMap.set(h.q+','+h.r,h);
+}
+function rampColor(layer,v){
+  const L=LAYERS[layer];if(!L||!L.ramp)return null;
+  const st=L.stops;let t;
+  if(v<=st[0])t=0;else if(v>=st[st.length-1])t=1;
+  else{let i=0;while(i<st.length-2&&v>st[i+1])i++;t=(i+(v-st[i])/(st[i+1]-st[i]))/(st.length-1);}
+  const n=L.ramp.length-1,f=t*n,i=Math.min(n-1,Math.floor(f)),ft=f-i;
+  const a=hex2rgb(L.ramp[i]),b=hex2rgb(L.ramp[i+1]);
+  return [Math.round(lerp(a[0],b[0],ft)),Math.round(lerp(a[1],b[1],ft)),Math.round(lerp(a[2],b[2],ft))];
+}
+function hex2rgb(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];}
+function hexPath2D(c,Rr){
+  const X=sx(c.x),Y=sy(c.y),s=vScale(),rr=Rr*s;
+  const p=new Path2D();
+  for(let i=0;i<6;i++){const a=Math.PI/180*(60*i-90);const px=X+rr*Math.cos(a),py=Y+rr*Math.sin(a);
+    i?p.lineTo(px,py):p.moveTo(px,py);}
+  p.closePath();return p;
+}
+function buildHexLayer(){
+  if(!R.hexList.length||R.hexResChanged){computeHexList();R.hexResChanged=false;}
+  const c=R.hexCtx;c.clearRect(0,0,R.pw,R.ph);
+  if(!S.hexOn)return;
+  const Rr=HEXR[S.hexRes],L=LAYERS[S.layer];
+  if(S.layer!=='none'){
+    const groups=new Map();
+    for(const h of R.hexList){
+      const d=hexData(h.q,h.r);let col;
+      if(S.layer==='land')col=hex2rgb(L.cat[d.dom][0]);
+      else{const v=S.layer==='pop'?d.dens:S.layer==='night'?d.night:S.layer==='flood'?d.flood:
+        S.layer==='elev'?d.elev:d.road;col=rampColor(S.layer,v);}
+      const key=col.join(',');
+      if(!groups.has(key))groups.set(key,{col,p:new Path2D()});
+      groups.get(key).p.addPath(hexPath2D(h,Rr));
+    }
+    c.globalAlpha=S.hexOpacity;
+    for(const g of groups.values()){c.fillStyle=`rgb(${g.col[0]},${g.col[1]},${g.col[2]})`;c.fill(g.p);}
+    c.globalAlpha=1;
+  }
+  const all=new Path2D();
+  for(const h of R.hexList){
+    const X=sx(h.x),Y=sy(h.y);if(X<-40||Y<-40||X>R.pw+40||Y>R.ph+40)continue;
+    all.addPath(hexPath2D(h,Rr));
+  }
+  c.strokeStyle=S.layer==='none'?'rgba(47,214,194,.26)':'rgba(6,18,16,.34)';
+  c.lineWidth=Math.max(.5,vScale()*0.012);c.stroke(all);
+}
+
+/* ---- sprites ---- */
+function sprite(size,stops){const c=mkCanvas(size,size),x=c.getContext('2d');
+  const g=x.createRadialGradient(size/2,size/2,0,size/2,size/2,size/2);
+  stops.forEach(s=>g.addColorStop(s[0],s[1]));x.fillStyle=g;x.fillRect(0,0,size,size);return c;}
+const SPR={
+  cloud:sprite(160,[[0,'rgba(255,255,255,.92)'],[.42,'rgba(255,255,255,.52)'],[1,'rgba(255,255,255,0)']]),
+  dark:sprite(160,[[0,'rgba(120,132,140,.85)'],[.45,'rgba(110,124,132,.45)'],[1,'rgba(110,124,132,0)']]),
+  shadow:sprite(160,[[0,'rgba(0,0,0,.55)'],[.5,'rgba(0,0,0,.26)'],[1,'rgba(0,0,0,0)']]),
+  warm:sprite(96,[[0,'rgba(255,226,160,1)'],[.22,'rgba(255,186,96,.62)'],[1,'rgba(255,150,60,0)']]),
+  cool:sprite(96,[[0,'rgba(220,240,255,1)'],[.24,'rgba(160,215,255,.55)'],[1,'rgba(120,190,255,0)']]),
+  glow:sprite(256,[[0,'rgba(255,196,110,.55)'],[.4,'rgba(255,160,70,.20)'],[1,'rgba(255,140,50,0)']]),
+  mist:sprite(200,[[0,'rgba(214,232,230,.55)'],[.55,'rgba(200,222,220,.22)'],[1,'rgba(200,222,220,0)']])
+};
+let clouds=[],lights=[],glints=[],cars=[],drops=[],mists=[];
+function seedDynamics(){
+  clouds=[];for(let i=0;i<16;i++)clouds.push({x:h2(i,1,7)*WK*1.4-WK*.2,y:h2(i,2,7)*HK*1.3-HK*.15,
+    s:.7+h2(i,3,7)*1.9,v:.10+h2(i,4,7)*.22,puffs:3+Math.floor(h2(i,5,7)*3),ph:h2(i,6,7)*99});
+  lights=[];let t=0;
+  while(lights.length<520&&t<26000){t++;
+    const x=h2(t,11,S.seed+3)*WK,y=h2(t,12,S.seed+3)*HK;
+    const n=fieldAt(x,y,'night');if(n<2)continue;
+    if(h2(t,13,S.seed+3)>cl(n/48,0,1))continue;
+    lights.push({x,y,i:cl(n/50,.08,1),warm:h2(t,14,S.seed+3)>.34,ph:h2(t,15,S.seed+3)*99});}
+  glints=[];
+  RIVW.forEach(r=>{for(let s=0;s<r.p.length-1;s++){const a=r.p[s],b=r.p[s+1];
+    const L=Math.hypot(b.x-a.x,b.y-a.y),n=Math.max(3,Math.round(L/(r.w*.55)));
+    for(let i=0;i<n;i++){const u=i/n,off=(h2(s*97+i,3,S.seed)-.5)*r.w*.8;
+      const nx=-(b.y-a.y)/L,ny=(b.x-a.x)/L;
+      glints.push({x:lerp(a.x,b.x,u)+nx*off,y:lerp(a.y,b.y,u)+ny*off,
+        a:Math.atan2(b.y-a.y,b.x-a.x),w:r.w,ph:h2(s*97+i,4,S.seed)*99});}}});
+  cars=[];RDW.forEach((r,ri)=>{if(r.c==='rr')return;
+    let L=0;const segs=[];for(let s=0;s<r.p.length-1;s++){const d=Math.hypot(r.p[s+1].x-r.p[s].x,r.p[s+1].y-r.p[s].y);segs.push(d);L+=d;}
+    const n=Math.round(L*1.5);
+    for(let i=0;i<n;i++)cars.push({ri,t:h2(ri*31+i,1,S.seed)*L,L,segs,v:(.35+h2(ri*31+i,2,S.seed)*.5)*(h2(ri*31+i,3,S.seed)>.5?1:-1)});});
+  drops=[];for(let i=0;i<620;i++)drops.push({x:Math.random(),y:Math.random(),v:.55+Math.random()*.75,l:.02+Math.random()*.05});
+  mists=[];for(let i=0;i<10;i++){const x=h2(i,21,5)*WK,y=h2(i,22,5)*HK;
+    mists.push({x,y,s:1+h2(i,23,5)*2,v:.03+h2(i,24,5)*.05});}
+}
+/* ---- sun ---- */
+function sun(){
+  const sea=SEASON[S.season],rise=12-sea.day/2;
+  const t=(S.hour-rise)/sea.day;
+  const maxAlt=90-Math.abs(23.74-sea.decl);
+  const alt=Math.sin(Math.PI*cl(t,-.14,1.14))*maxAlt;
+  const az=90+180*cl(t,-.1,1.1);
+  return{alt,az,t};
+}
+function lightingPass(){
+  const sn=sun(),d=R.lightImg.data,lw=R.lw,lh=R.lh;
+  const dayF=ss(-9,7,sn.alt);
+  const altR=Math.max(0,sn.alt)*Math.PI/180,azR=sn.az*Math.PI/180;
+  const lx=Math.sin(azR)*Math.cos(altR),ly=-Math.cos(azR)*Math.cos(altR),lz=Math.sin(altR);
+  const ex=6+S.relief*26;
+  const warmT=cl(sn.alt/28,0,1);
+  const sR=lerp(255,255,warmT),sG=lerp(150,246,warmT),sB=lerp(86,228,warmT);
+  const kR=lerp(30,116,dayF),kG=lerp(40,146,dayF),kB=lerp(78,176,dayF);
+  const amb=.10+.30*dayF;
+  const sunI=cl(sn.alt/22,0,1)*.95;
+  const vs=vScale(),wx0=view.cx-(R.pw/2)/vs,wy0=view.cy-(R.ph/2)/vs;
+  const dwx=(R.pw/lw)/vs,dwy=(R.ph/lh)/vs;
+  const nightMode=S.mode==='night';
+  for(let j=0;j<lh;j++){
+    const wyv=wy0+(j+.5)*dwy,fv=wyv/HK*(FH-1);
+    let o=j*lw*4;
+    for(let i=0;i<lw;i++,o+=4){
+      const wxv=wx0+(i+.5)*dwx,fu=wxv/WK*(FW-1);
+      if(fu<0||fv<0||fu>FW-1||fv>FH-1){d[o]=8;d[o+1]=14;d[o+2]=16;d[o+3]=255;continue;}
+      const gx=samp(F.gx,fu,fv)*ex,gy=samp(F.gy,fu,fv)*ex;
+      const inv=1/Math.sqrt(gx*gx+gy*gy+1);
+      const nx=-gx*inv,ny=-gy*inv,nz=inv;
+      let diff=nx*lx+ny*ly+nz*lz;if(diff<0)diff=0;
+      const w=samp(F.water,fu,fv);
+      diff=diff*(1-w*.55)+w*.12;
+      const sky=amb*(.55+.45*nz);
+      let r=(kR/255)*sky+(sR/255)*diff*sunI*dayF;
+      let g=(kG/255)*sky+(sG/255)*diff*sunI*dayF;
+      let b=(kB/255)*sky+(sB/255)*diff*sunI*dayF;
+      const boost=1.42;
+      if(nightMode){r*=.20;g*=.24;b*=.40;}
+      d[o]=cl(r*255*boost,0,255);d[o+1]=cl(g*255*boost,0,255);d[o+2]=cl(b*255*boost,0,255);d[o+3]=255;
+    }
+  }
+  R.lightCtx.putImageData(R.lightImg,0,0);
+}
+/* ---- bridges ---- */
+const BRIDGES=(()=>{const out=[];
+  RDW.forEach(r=>{for(let i=0;i<r.p.length-1;i++){const a=r.p[i],b=r.p[i+1];
+    RIVW.forEach(rv=>{for(let j=0;j<rv.p.length-1;j++){const c=rv.p[j],d=rv.p[j+1];
+      const d1=(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
+      const d2=(b.x-a.x)*(d.y-a.y)-(b.y-a.y)*(d.x-a.x);
+      const d3=(d.x-c.x)*(a.y-c.y)-(d.y-c.y)*(a.x-c.x);
+      const d4=(d.x-c.x)*(b.y-c.y)-(d.y-c.y)*(b.x-c.x);
+      if(d1*d2<0&&d3*d4<0){const t=d3/(d3-d4);
+        out.push({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,a:Math.atan2(b.y-a.y,b.x-a.x),w:rv.w,n:rv.n});}
+    }});}});
+  return out;})();
+const UPSEGS=(()=>{const out=[];
+  for(let j=0;j<FH-1;j++)for(let i=0;i<FW-1;i++){
+    const o=j*FW+i;if(F.inside[o]<.5)continue;
+    const a=F.upz[o];
+    if(F.upz[o+1]!==a&&F.inside[o+1]>.5)out.push([i*cellW,j*cellH,i*cellW,(j+1)*cellH]);
+    if(F.upz[o+FW]!==a&&F.inside[o+FW]>.5)out.push([i*cellW,j*cellH,(i+1)*cellW,j*cellH]);
+  }return out;})();
+
+/* ---- labels ---- */
+function label(text,X,Y,size,col,weight,halo,align){
+  ctx.font=`${weight||600} ${size}px 'Hind Siliguri',system-ui,sans-serif`;
+  ctx.textAlign=align||'center';ctx.textBaseline='middle';
+  ctx.lineWidth=Math.max(2.4,size*.28);ctx.strokeStyle=halo||'rgba(4,12,10,.86)';
+  ctx.lineJoin='round';ctx.strokeText(text,X,Y);ctx.fillStyle=col;ctx.fillText(text,X,Y);
+}
+function drawLabels(){
+  if(!S.labels)return;
+  const z=view.zoom,base=Math.max(9,Math.min(15,R.pw/95));
+  ctx.save();
+  CONTEXT.forEach(c=>{const w=W(c.lon,c.lat);label(c.n,sx(w.x),sy(w.y),base*.86,'rgba(150,175,168,.75)',500,'rgba(4,12,10,.7)');});
+  if(z<2.6)UPW.forEach(u=>{if(u.n==='ঢাকা মহানগর')return;
+    label(u.n.toUpperCase?u.n:u.n,sx(u.x),sy(u.y)-2,base*1.02,'rgba(240,222,190,.92)',600);});
+  RIVW.forEach(r=>{
+    let best=null,bl=0;
+    for(let i=0;i<r.p.length-1;i++){const L=Math.hypot(r.p[i+1].x-r.p[i].x,r.p[i+1].y-r.p[i].y);if(L>bl){bl=L;best=i;}}
+    if(best===null)return;
+    const a=r.p[best],b=r.p[best+1],X=sx((a.x+b.x)/2),Y=sy((a.y+b.y)/2);
+    if(X<0||Y<0||X>R.pw||Y>R.ph)return;
+    let ang=Math.atan2(b.y-a.y,b.x-a.x);if(ang>Math.PI/2||ang<-Math.PI/2)ang+=Math.PI;
+    ctx.save();ctx.translate(X,Y);ctx.rotate(ang);
+    label(r.n,0,-Math.max(5,r.w*vScale()*.55),base*.84,'rgba(178,226,244,.95)',600,'rgba(4,14,18,.85)');
+    ctx.restore();
+  });
+  PLW.forEach(p=>{
+    const X=sx(p.x),Y=sy(p.y);if(X<-60||Y<-30||X>R.pw+60||Y>R.ph+30)return;
+    if(p.k==='sub'&&z<2.2)return;
+    const big=p.k==='city';
+    const r=big?5.5:p.k==='town'?4:2.8;
+    ctx.beginPath();ctx.arc(X,Y,r,0,7);ctx.fillStyle=big?'#f0b23d':'#e9f4ee';ctx.fill();
+    ctx.lineWidth=1.6;ctx.strokeStyle='rgba(4,12,10,.9)';ctx.stroke();
+    if(big){ctx.beginPath();ctx.arc(X,Y,r+4.5,0,7);ctx.strokeStyle='rgba(240,178,61,.5)';ctx.lineWidth=1.2;ctx.stroke();}
+    label(p.n,X,Y-(big?15:11),base*(big?1.35:p.k==='town'?1.06:.92),big?'#ffe6b8':'#e6f2ec',big?700:600);
+  });
+  if(z>2.4)LMW.forEach(l=>{
+    const X=sx(l.x),Y=sy(l.y);if(X<-40||Y<-20||X>R.pw+40||Y>R.ph+20)return;
+    ctx.beginPath();ctx.arc(X,Y,3.2,0,7);ctx.fillStyle='#f0468c';ctx.fill();
+    ctx.strokeStyle='rgba(4,12,10,.85)';ctx.lineWidth=1.2;ctx.stroke();
+    label(l.i+' '+l.n,X,Y-10,base*.82,'rgba(255,196,222,.95)',600);
+  });
+  ctx.restore();
+}
+
+/* ══════════════════════════════════════════════════════════════
+   ৬ · কম্পোজিট লুপ
+   ══════════════════════════════════════════════════════════════ */
+let hover=null,selected=null,pulse=0,last=performance.now(),fpsAcc=0,fpsN=0,dragging=false;
+let settleTimer=null,fly=null;
+function frame(now){
+  requestAnimationFrame(frame);
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  fpsAcc+=dt;fpsN++;
+  if(fpsAcc>.5){R.lastFPS=Math.round(fpsN/fpsAcc);fpsAcc=0;fpsN=0;}
+  if(tasks.length){
+    const t0=performance.now();
+    while(tasks.length&&performance.now()-t0<14){const t=tasks.shift();t.fn();
+      document.getElementById('bootMsg').textContent=t.label;}
+    const p=1-tasks.length/Math.max(1,taskTotal);
+    document.getElementById('bootBar').style.width=(p*100)+'%';
+    if(!tasks.length){bootDone=true;computeHexList();seedDynamics();requestRender();
+      document.getElementById('boot').classList.add('hide');}
+    return;
+  }
+  if(fly){
+    const t=cl((now-fly.t0)/fly.dur,0,1),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+    view.cx=lerp(fly.x0,fly.x1,e);view.cy=lerp(fly.y0,fly.y1,e);view.zoom=lerp(fly.z0,fly.z1,e);
+    if(t>=1){fly=null;requestRender();}
+  }
+  if(S.timelapse){S.hour=(S.hour+dt*S.tspeed)%24;syncHourUI();}
+  if(R.need&&!R.rendering)startRender();
+  if(R.rendering)renderChunk(S.quality==='fast'?70:52);
+  if(!R.cache){ctx.fillStyle='#06100e';ctx.fillRect(0,0,R.pw,R.ph);return;}
+
+  const sn=sun(),night=1-ss(-8,4,sn.alt),sea=SEASON[S.season];
+  ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
+  ctx.fillStyle='#06100e';ctx.fillRect(0,0,R.pw,R.ph);
+  drawCached(R.albedo);
+  if(sn.alt>3&&R.buildings.length){
+    ctx.globalAlpha=cl(.30*ss(2,16,sn.alt),0,.34);ctx.fillStyle='#050d0b';
+    ctx.fill(shadowPath(sn.az,sn.alt));ctx.globalAlpha=1;
+  }
+  drawCached(R.built);
+  lightingPass();
+  ctx.globalCompositeOperation='multiply';ctx.imageSmoothingEnabled=true;
+  ctx.drawImage(R.light,0,0,R.pw,R.ph);
+  ctx.globalCompositeOperation='source-over';
+
+  /* water glints */
+  if(S.glints&&sn.alt>2){
+    ctx.globalCompositeOperation='lighter';
+    const s=vScale(),inten=ss(2,20,sn.alt)*.55;
+    for(const g of glints){
+      const X=sx(g.x),Y=sy(g.y);if(X<0||Y<0||X>R.pw||Y>R.ph)continue;
+      const a=(Math.sin(now/620+g.ph)*.5+.5)*(Math.sin(now/1700+g.ph*2)*.4+.6);
+      if(a<.30)continue;
+      ctx.globalAlpha=inten*a*.55;
+      const w=Math.max(1.2,g.w*s*.34),h=Math.max(.7,w*.24);
+      ctx.save();ctx.translate(X,Y);ctx.rotate(g.a);
+      ctx.drawImage(SPR.warm,-w,-h,w*2,h*2);ctx.restore();
+    }
+    ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+  }
+  /* roads / rails */
+  if(S.roads){
+    const s=vScale();
+    const draw=(pts,wdt,col,casing,dash)=>{
+      ctx.beginPath();
+      for(let i=0;i<pts.length;i++){const X=sx(pts[i].x),Y=sy(pts[i].y);i?ctx.lineTo(X,Y):ctx.moveTo(X,Y);}
+      if(casing){ctx.lineWidth=wdt+Math.max(1.2,wdt*.55);ctx.strokeStyle=casing;ctx.setLineDash([]);ctx.stroke();}
+      ctx.lineWidth=wdt;ctx.strokeStyle=col;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([]);
+    };
+    RDW.forEach(r=>{
+      const wdt=r.c==='hwy'?Math.max(1.5,s*.030):r.c==='exp'?Math.max(1.6,s*.034):r.c==='art'?Math.max(1,s*.020):Math.max(.6,s*.011);
+      const col=r.c==='exp'?'rgba(255,224,168,.95)':r.c==='hwy'?'rgba(246,232,200,.92)':r.c==='art'?'rgba(226,216,196,.72)':'rgba(206,196,176,.5)';
+      draw(r.p,wdt,col,'rgba(24,20,16,.55)');
+    });
+    RLW.forEach(r=>{
+      const wdt=Math.max(1,s*.016);
+      draw(r.p,wdt,r.t==='mrt'?'rgba(240,70,140,.92)':'rgba(190,200,206,.7)','rgba(20,18,20,.5)',r.t==='rail'?[s*.06,s*.05]:[]);
+    });
+    BRIDGES.forEach(b=>{
+      const X=sx(b.x),Y=sy(b.y);if(X<-20||Y<-20||X>R.pw+20||Y>R.ph+20)return;
+      const L=Math.max(4,b.w*s*1.5),wd=Math.max(2,s*.030);
+      ctx.save();ctx.translate(X,Y);ctx.rotate(b.a);
+      ctx.fillStyle='rgba(236,228,210,.95)';ctx.fillRect(-L/2,-wd/2,L,wd);
+      ctx.strokeStyle='rgba(30,26,22,.6)';ctx.lineWidth=.8;ctx.strokeRect(-L/2,-wd/2,L,wd);
+      ctx.restore();
+    });
+  }
+  /* traffic */
+  if(S.traffic){
+    ctx.globalCompositeOperation=night>.4?'lighter':'source-over';
+    for(const c of cars){
+      c.t+=c.v*dt*(1.4+view.zoom*.3);if(c.t>c.L)c.t-=c.L;if(c.t<0)c.t+=c.L;
+      const r=RDW[c.ri];let acc=0,i=0;
+      while(i<c.segs.length&&acc+c.segs[i]<c.t){acc+=c.segs[i];i++;}
+      if(i>=c.segs.length)continue;
+      const u=(c.t-acc)/c.segs[i],a=r.p[i],b=r.p[i+1];
+      const X=sx(lerp(a.x,b.x,u)),Y=sy(lerp(a.y,b.y,u));
+      if(X<0||Y<0||X>R.pw||Y>R.ph)continue;
+      const sz=Math.max(1,vScale()*.013);
+      if(night>.4){ctx.globalAlpha=.55*night;ctx.drawImage(c.v>0?SPR.warm:SPR.cool,X-sz*3,Y-sz*3,sz*6,sz*6);}
+      else{ctx.globalAlpha=.65;ctx.fillStyle=c.v>0?'#fff6e0':'#ffd0b0';ctx.fillRect(X-sz/2,Y-sz/2,sz,sz);}
+    }
+    ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+  }
+  /* night lights */
+  if(night>.04){
+    ctx.globalCompositeOperation='lighter';
+    const s=vScale();
+    for(const L of lights){
+      const X=sx(L.x),Y=sy(L.y);if(X<-30||Y<-30||X>R.pw+30||Y>R.ph+30)continue;
+      const fl=.82+Math.sin(now/900+L.ph)*.10+Math.sin(now/230+L.ph*3)*.05;
+      const rad=Math.max(2.4,(.055+L.i*.12)*s);
+      ctx.globalAlpha=cl(night*L.i*fl*.85,0,.92);
+      ctx.drawImage(L.warm?SPR.warm:SPR.cool,X-rad,Y-rad,rad*2,rad*2);
+    }
+    URBW.forEach(u=>{if(u.a<.6)return;const X=sx(u.x),Y=sy(u.y),rad=u.r*s*1.5;
+      ctx.globalAlpha=night*.30*u.a;ctx.drawImage(SPR.glow,X-rad,Y-rad,rad*2,rad*2);});
+    ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+  }
+  /* cloud shadows + clouds */
+  const camt=cl(S.clouds*(0.45+sea.cloud*.85),0,1.35);
+  if(camt>.02){
+    const s=vScale();
+    for(const c of clouds){
+      c.x+=c.v*dt*(1+sea.cloud);if(c.x>WK*1.3)c.x=-WK*.25;
+      const X=sx(c.x),Y=sy(c.y),rad=c.s*s*2.2;
+      if(X<-rad*2||Y<-rad*2||X>R.pw+rad*2||Y>R.ph+rad*2)continue;
+      const az=sn.az*Math.PI/180,off=rad*.28;
+      if(sn.alt>4){ctx.globalAlpha=camt*.30*ss(3,18,sn.alt);
+        for(let p=0;p<c.puffs;p++){const px=X+Math.cos(p*2.1+c.ph)*rad*.5-Math.sin(az)*off,py=Y+Math.sin(p*2.1+c.ph)*rad*.34+Math.cos(az)*off;
+          ctx.drawImage(SPR.shadow,px-rad*.7,py-rad*.55,rad*1.4,rad*1.1);}}
+      ctx.globalAlpha=camt*(.24+sea.cloud*.30);
+      const spr=sea.cloud>.6?SPR.dark:SPR.cloud;
+      for(let p=0;p<c.puffs;p++){const px=X+Math.cos(p*2.1+c.ph)*rad*.5,py=Y+Math.sin(p*2.1+c.ph)*rad*.34;
+        ctx.drawImage(spr,px-rad*.7,py-rad*.55,rad*1.4,rad*1.1);}
+    }
+    ctx.globalAlpha=1;
+  }
+  /* rain */
+  const rainAmt=cl(S.rain*sea.cloud*1.15,0,1);
+  if(rainAmt>.03){
+    ctx.strokeStyle=`rgba(196,226,236,${.16+rainAmt*.26})`;ctx.lineWidth=Math.max(.7,R.pw/1500);
+    ctx.beginPath();
+    const n=Math.round(drops.length*rainAmt);
+    for(let i=0;i<n;i++){const d=drops[i];
+      d.y+=d.v*dt*1.5;d.x+=dt*.10;if(d.y>1){d.y-=1;d.x=Math.random();}
+      const X=d.x*R.pw,Y=d.y*R.ph,L=d.l*R.ph*(.6+rainAmt*.8);
+      ctx.moveTo(X,Y);ctx.lineTo(X-L*.22,Y+L);}
+    ctx.stroke();
+  }
+  /* haze + mist */
+  const hz=cl(S.haze*(.6+sea.haze*.8),0,1);
+  if(hz>.02){
+    ctx.globalCompositeOperation='screen';
+    const g=ctx.createLinearGradient(0,0,0,R.ph);
+    const warm=sn.alt<12&&sn.alt>-6;
+    const c1=warm?`rgba(255,178,110,${hz*.34})`:`rgba(150,196,214,${hz*.28})`;
+    const c2=warm?`rgba(255,150,96,${hz*.12})`:`rgba(126,170,196,${hz*.10})`;
+    g.addColorStop(0,c1);g.addColorStop(1,c2);
+    ctx.fillStyle=g;ctx.fillRect(0,0,R.pw,R.ph);
+    ctx.globalCompositeOperation='source-over';
+  }
+  if(S.season==='winter'&&sn.alt<14&&sn.alt>-6){
+    ctx.globalAlpha=.30*ss(14,-2,sn.alt);
+    const s=vScale();
+    for(const m of mists){m.x+=m.v*dt;if(m.x>WK)m.x=0;
+      const X=sx(m.x),Y=sy(m.y),rad=m.s*s*2.4;
+      ctx.drawImage(SPR.mist,X-rad,Y-rad*.5,rad*2,rad);}
+    ctx.globalAlpha=1;
+  }
+  /* hex overlay */
+  if(S.hexOn)drawCached(R.hex);
+  /* district boundary */
+  ctx.beginPath();
+  for(let i=0;i<BND.length;i++){const X=sx(BND[i].x),Y=sy(BND[i].y);i?ctx.lineTo(X,Y):ctx.moveTo(X,Y);}
+  ctx.closePath();
+  ctx.setLineDash([]);ctx.lineWidth=Math.max(2.4,vScale()*.036);ctx.strokeStyle='rgba(6,16,14,.55)';ctx.stroke();
+  ctx.lineWidth=Math.max(1.4,vScale()*.020);ctx.strokeStyle='rgba(240,178,61,.92)';
+  ctx.setLineDash([Math.max(6,vScale()*.10),Math.max(4,vScale()*.06)]);
+  ctx.lineDashOffset=-now/70;ctx.stroke();ctx.setLineDash([]);
+  /* upazila lines */
+  if(view.zoom>1.3){
+    ctx.beginPath();
+    for(const s of UPSEGS){ctx.moveTo(sx(s[0]),sy(s[1]));ctx.lineTo(sx(s[2]),sy(s[3]));}
+    ctx.strokeStyle='rgba(47,214,194,.20)';ctx.lineWidth=1;ctx.stroke();
+  }
+  /* hover + selected */
+  const Rr=HEXR[S.hexRes];
+  if(hover&&S.hexOn){
+    const p=hexPath2D(hover,Rr);
+    ctx.fillStyle='rgba(47,214,194,.16)';ctx.fill(p);
+    ctx.strokeStyle='rgba(87,240,220,.95)';ctx.lineWidth=Math.max(1.4,vScale()*.018);ctx.stroke(p);
+  }
+  if(selected&&S.hexOn){
+    pulse+=dt;
+    const p=hexPath2D(selected,Rr);
+    ctx.fillStyle='rgba(240,70,140,.20)';ctx.fill(p);
+    ctx.strokeStyle='#f0468c';ctx.lineWidth=Math.max(1.8,vScale()*.024);ctx.stroke(p);
+    const k=(pulse%1.6)/1.6;
+    ctx.globalAlpha=(1-k)*.7;
+    ctx.strokeStyle='#ff8fbb';ctx.lineWidth=2;
+    const X=sx(selected.x),Y=sy(selected.y),rr=Rr*vScale()*(1+k*.9);
+    ctx.beginPath();for(let i=0;i<6;i++){const a=Math.PI/180*(60*i-90);
+      const px=X+rr*Math.cos(a),py=Y+rr*Math.sin(a);i?ctx.lineTo(px,py):ctx.moveTo(px,py);}
+    ctx.closePath();ctx.stroke();ctx.globalAlpha=1;
+  }
+  drawLabels();
+  updateHUD(sn);
+  audioTick(dt,night);
+}
+requestAnimationFrame(frame);
+
+/* ══════════════════════════════════════════════════════════════
+   ৭ · HUD
+   ══════════════════════════════════════════════════════════════ */
+let hudT=0;
+function updateHUD(sn){
+  hudT++;if(hudT%6)return;
+  const hh=Math.floor(S.hour),mm=Math.floor((S.hour-hh)*60);
+  const tstr=String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');
+  document.getElementById('clock').textContent=tstr+' · ঢাকা';
+  const g=G(view.cx,view.cy);
+  document.getElementById('hudTL').innerHTML=
+    `<b>${SEASON[S.season].n}</b><br><span class="k">সময়</span> ${tstr} &nbsp; <span class="k">জুম</span> ${view.zoom.toFixed(2)}×<br>`+
+    `<span class="k">কেন্দ্র</span> ${g.lat.toFixed(4)}°N ${g.lon.toFixed(4)}°E<br>`+
+    `<span class="k">হেক্স</span> ${nf(R.hexList.length)} &nbsp; <span class="k">fps</span> ${R.lastFPS}`;
+  document.getElementById('hudSun').innerHTML=
+    `<span class="k">সূর্য</span> <b>${sn.alt.toFixed(0)}°</b><br><span class="k">অ্যাজিমুথ</span> ${sn.az.toFixed(0)}°`;
+  const ray=document.getElementById('sunRay');
+  ray.setAttribute('transform',`rotate(${sn.az} 22 22)`);
+  ray.style.opacity=sn.alt>-6?1:.25;
+  const targetKm=[.5,1,2,5,10,20].find(k=>k*vScale()>R.pw*.10)||20;
+  document.getElementById('hudScale').innerHTML=
+    `<span class="k">স্কেল</span> <b>${bn(targetKm)} কিমি</b><div class="scaleline" style="width:${(targetKm*vScale()).toFixed(0)}px"></div>`;
+}
+function syncHourUI(){
+  const el=document.getElementById('c_hour');if(el&&document.activeElement!==el)el.value=S.hour;
+  const v=document.getElementById('v_hour');if(v)v.textContent=fmtHour(S.hour);
+}
+function fmtHour(h){const hh=Math.floor(h),mm=Math.floor((h-hh)*60);return String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');}
+
+/* ══════════════════════════════════════════════════════════════
+   ৮ · কন্ট্রোল ডেক
+   ══════════════════════════════════════════════════════════════ */
+const CONTROLS=[
+ {g:'রেন্ডার',items:[
+  {k:'mode',t:'select',l:'রেন্ডার মোড',o:[['satellite','স্যাটেলাইট-রিয়াল'],['carto','কার্টোগ্রাফিক'],['terrain','হিপসোমেট্রিক ভূমি'],['night','নাইট ভিশন']]},
+  {k:'quality',t:'select',l:'কোয়ালিটি',o:[['high','হাই (১৭০০px)'],['balanced','ব্যালান্সড (১৩০০px)'],['fast','ফাস্ট (৯৬০px)']]},
+  {k:'relief',t:'range',l:'রিলিফ exaggeration',min:0,max:3,step:.05,f:v=>v.toFixed(2)+'×'},
+  {k:'seed',t:'step',l:'ডিটেইল সিড',min:1,max:9999}
+ ]},
+ {g:'আলো ও সময়',items:[
+  {k:'hour',t:'range',l:'দিনের সময়',min:0,max:23.99,step:.05,f:fmtHour},
+  {k:'timelapse',t:'switch',l:'টাইমল্যাপ্স (সূর্য ঘোরে)'},
+  {k:'tspeed',t:'range',l:'টাইমল্যাপ্স গতি',min:.05,max:2,step:.05,f:v=>v.toFixed(2)+' ঘ/সে'},
+  {k:'haze',t:'range',l:'বায়ুমণ্ডলীয় হেজ',min:0,max:1,step:.01,f:v=>Math.round(v*100)+'%'}
+ ]},
+ {g:'ঋতু ও আবহাওয়া',items:[
+  {k:'season',t:'select',l:'ঋতু',o:[['pre','প্রি-মনসুন'],['monsoon','বর্ষা'],['post','পোস্ট-মনসুন'],['winter','শীত']]},
+  {k:'clouds',t:'range',l:'মেঘের ঘনত্ব',min:0,max:1,step:.01,f:v=>Math.round(v*100)+'%'},
+  {k:'rain',t:'range',l:'বৃষ্টির তীব্রতা',min:0,max:1,step:.01,f:v=>Math.round(v*100)+'%'}
+ ]},
+ {g:'জল ও বন্যা',items:[
+  {k:'riverMul',t:'range',l:'নদীর প্রস্থ গুণক',min:.4,max:2.2,step:.02,f:v=>v.toFixed(2)+'×'},
+  {k:'floodAmt',t:'range',l:'বন্যা-বিস্তার',min:0,max:1.4,step:.02,f:v=>Math.round(v*100)+'%'}
+ ]},
+ {g:'ডেটা লেয়ার',items:[
+  {k:'layer',t:'select',l:'কোরোপ্লেথ লেয়ার',o:Object.keys(LAYERS).map(k=>[k,LAYERS[k].n])},
+  {k:'hexRes',t:'select',l:'হেক্স রেজোলিউশন',o:[[7,'res-৭ স্কেল · ~৫.১৬ কিমি²'],[8,'res-৮ স্কেল · ~০.৭৪ কিমি²'],[9,'res-৯ স্কেল · ~০.১১ কিমি²']]},
+  {k:'hexOpacity',t:'range',l:'লেয়ার অস্বচ্ছতা',min:0,max:1,step:.01,f:v=>Math.round(v*100)+'%'},
+  {k:'hexOn',t:'switch',l:'হেক্স গ্রিড দেখান'}
+ ]},
+ {g:'ডিটেইল ও অ্যাকশন',items:[
+  {k:'buildings',t:'range',l:'ভবনের ঘনত্ব',min:0,max:1,step:.01,f:v=>Math.round(v*9000)+' ভবন'},
+  {k:'roads',t:'switch',l:'সড়ক / রেল / সেতু'},
+  {k:'traffic',t:'switch',l:'চলাচল (লাইভ)'},
+  {k:'glints',t:'switch',l:'জলের ঝিলিক'},
+  {k:'labels',t:'switch',l:'লেবেল'},
+  {k:'volume',t:'range',l:'শব্দের ভলিউম',min:0,max:1,step:.01,f:v=>Math.round(v*100)+'%'}
+ ]}
+];
+const RERENDER=new Set(['mode','season','riverMul','floodAmt','seed','reliefNO']);
+function buildDeck(){
+  const deck=document.getElementById('deck');deck.innerHTML='';
+  CONTROLS.forEach(gr=>{
+    const g=document.createElement('div');g.className='grp';
+    g.innerHTML=`<h6><span>${gr.g}</span><span>${bn(gr.items.length)}</span></h6>`;
+    gr.items.forEach(it=>{
+      const c=document.createElement('div');c.className='ctl';
+      if(it.t==='range'){
+        c.innerHTML=`<div class="lab"><span>${it.l}</span><b id="v_${it.k}">${it.f(S[it.k])}</b></div>
+          <input type="range" id="c_${it.k}" min="${it.min}" max="${it.max}" step="${it.step}" value="${S[it.k]}">`;
+        g.appendChild(c);
+        const inp=c.querySelector('input');
+        inp.addEventListener('input',()=>{S[it.k]=parseFloat(inp.value);
+          document.getElementById('v_'+it.k).textContent=it.f(S[it.k]);apply(it.k);});
+      }else if(it.t==='select'){
+        c.innerHTML=`<div class="lab"><span>${it.l}</span></div>
+          <select id="c_${it.k}">${it.o.map(o=>`<option value="${o[0]}" ${String(S[it.k])===String(o[0])?'selected':''}>${o[1]}</option>`).join('')}</select>`;
+        g.appendChild(c);
+        c.querySelector('select').addEventListener('change',e=>{
+          S[it.k]=it.k==='hexRes'?parseInt(e.target.value):e.target.value;apply(it.k);});
+      }else if(it.t==='switch'){
+        c.innerHTML=`<div class="swrow"><span>${it.l}</span><div class="sw ${S[it.k]?'on':''}" id="c_${it.k}" role="switch" tabindex="0"><i></i></div></div>`;
+        g.appendChild(c);
+        const sw=c.querySelector('.sw');
+        const tog=()=>{S[it.k]=!S[it.k];sw.classList.toggle('on',S[it.k]);apply(it.k);tick(S[it.k]?720:520);};
+        sw.addEventListener('click',tog);
+        sw.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}});
+      }else if(it.t==='step'){
+        c.innerHTML=`<div class="lab"><span>${it.l}</span></div>
+          <div class="stepper"><button id="m_${it.k}">−</button><div class="val" id="v_${it.k}">${S[it.k]}</div><button id="p_${it.k}">+</button></div>`;
+        g.appendChild(c);
+        const set=v=>{S[it.k]=cl(v,1,9999);document.getElementById('v_'+it.k).textContent=S[it.k];
+          seedDynamics();R.dataCache=new Map();requestRender();};
+        c.querySelector('#m_'+it.k).addEventListener('click',()=>set(S[it.k]-137));
+        c.querySelector('#p_'+it.k).addEventListener('click',()=>set(S[it.k]+137));
+      }
+    });
+    deck.appendChild(g);
+  });
+  const acts=document.createElement('div');acts.className='grp';
+  acts.innerHTML=`<h6><span>অ্যাকশন</span><span>EXPORT</span></h6>
+   <div class="acts">
+     <button class="btn warnb" id="aRand">🎲 র‍্যান্ডমাইজ</button>
+     <button class="btn magb" id="aReset">↺ রিসেট</button>
+     <button class="btn" id="aGeo">GeoJSON</button>
+     <button class="btn" id="aCsv">CSV</button>
+     <button class="btn primary wide" id="aPng">🖼 ম্যাপ PNG এক্সপোর্ট</button>
+   </div>`;
+  deck.appendChild(acts);
+  document.getElementById('aRand').addEventListener('click',randomize);
+  document.getElementById('aReset').addEventListener('click',resetAll);
+  document.getElementById('aGeo').addEventListener('click',exportGeo);
+  document.getElementById('aCsv').addEventListener('click',exportCsv);
+  document.getElementById('aPng').addEventListener('click',exportPng);
+}
+function apply(k){
+  if(k==='quality'){resize();requestRender();return;}
+  if(k==='season'||k==='mode'||k==='floodAmt'){R.dataCache=new Map();requestRender();buildHexLayer();updateLegend();return;}
+  if(k==='riverMul'){rebuildWater();R.dataCache=new Map();requestRender();return;}
+  if(k==='seed'){seedDynamics();requestRender();return;}
+  if(k==='buildings'){buildBuildings();return;}
+  if(k==='hexRes'){R.hexResChanged=true;R.dataCache=new Map();buildHexLayer();selected=null;hover=null;renderInspector();return;}
+  if(k==='layer'||k==='hexOpacity'||k==='hexOn'){buildHexLayer();updateLegend();return;}
+  if(k==='volume'){audioVolume();return;}
+  if(k==='timelapse'&&S.timelapse)tick(880);
+}
+function randomize(){
+  S.seed=1+Math.floor(Math.random()*9998);
+  S.hour=+(4+Math.random()*17).toFixed(2);
+  S.season=['pre','monsoon','post','winter'][Math.floor(Math.random()*4)];
+  S.clouds=+(Math.random()*.9).toFixed(2);S.rain=+(Math.random()*.9).toFixed(2);
+  S.haze=+(.15+Math.random()*.6).toFixed(2);S.relief=+(.6+Math.random()*2).toFixed(2);
+  S.riverMul=+(.7+Math.random()*1.1).toFixed(2);
+  rebuildWater();seedDynamics();R.dataCache=new Map();buildDeck();updateLegend();updateChips();requestRender();
+  toast('নতুন সিড '+S.seed+' · '+SEASON[S.season].n);tick(660);setTimeout(()=>tick(990),90);
+}
+function resetAll(){
+  Object.assign(S,DEF);view.cx=WK/2;view.cy=HK/2;view.zoom=1;
+  selected=null;hover=null;rebuildWater();seedDynamics();R.dataCache=new Map();
+  buildDeck();updateLegend();updateChips();renderInspector();resize();requestRender();audioVolume();
+  toast('সব প্যারামিটার ডিফল্টে ফেরানো হয়েছে');tick(520);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   ৯ · লেয়ার চিপ + লেজেন্ড
+   ══════════════════════════════════════════════════════════════ */
+function updateChips(){
+  const el=document.getElementById('layerChips');el.innerHTML='';
+  Object.keys(LAYERS).forEach(k=>{
+    const b=document.createElement('button');b.className='lchip'+(S.layer===k?' on':'');
+    b.innerHTML=`<i style="background:${LAYERS[k].c}"></i>${LAYERS[k].n}`;
+    b.addEventListener('click',()=>{S.layer=k;buildDeck();updateChips();buildHexLayer();updateLegend();tick(700);});
+    el.appendChild(b);
+  });
+}
+function updateLegend(){
+  const el=document.getElementById('legend'),L=LAYERS[S.layer];
+  if(S.layer==='none'||!S.hexOn){el.classList.remove('on');return;}
+  el.classList.add('on');
+  let rows='';
+  if(L.cat){rows=L.cat.map(c=>`<div class="lgrow"><i style="background:${c[0]}"></i>${c[1]}</div>`).join('');}
+  else{rows=L.ramp.map((c,i)=>{
+    const a=L.stops[i],b=L.stops[i+1];
+    const t=b===undefined?`${nf(a)}+`:`${nf(a)}–${nf(b)}`;
+    return `<div class="lgrow"><i style="background:${c}"></i>${t}</div>`;}).join('');}
+  el.innerHTML=`<h5>${L.n}</h5>${rows}<div class="lgrow" style="margin-top:6px;color:#5f7a72">${L.u}</div>`;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   ১০ · ইন্সপেক্টর / র‍্যাঙ্ক / রাডার
+   ══════════════════════════════════════════════════════════════ */
+const MIXC=['#2fa8e0','#7fd44c','#2e7d4f','#c0a98f','#6fb3a0','#e0c089'];
+const MIXN=['জল','ফসল','বন/বাগান','নগর','জলাভূমি','চর/বালি'];
+function renderInspector(){
+  const el=document.getElementById('inspBody');
+  if(!selected){
+    el.innerHTML=`<div class="empty">ম্যাপের যেকোনো ষড়ভুজে <b style="color:var(--teal2)">ক্লিক</b> করুন — সেই টাইলের মডেলড জনসংখ্যা, ভূমি-আচ্ছাদন মিশ্রণ, রাতের আলো, উচ্চতা ও বন্যা-ঝুঁকি এখানে খুলবে।</div>
+    <div class="igrid">
+      <div class="ibox"><label>জেলা জনসংখ্যা</label><b>≈${bn('14.7')} মিলিয়ন</b><small>BBS 2022 · rounded</small></div>
+      <div class="ibox"><label>হেক্স টাইল</label><b>${bn(nf(R.hexList.length))}</b><small>~${bn((2.598*HEXR[S.hexRes]*HEXR[S.hexRes]).toFixed(2))} কিমি²/টি</small></div>
+      <div class="ibox"><label>উপজেলা</label><b>${bn(6)}</b><small>৫ উপজেলা + মহানগর</small></div>
+      <div class="ibox"><label>প্রধান নদী</label><b>${bn(9)}</b><small>বুড়িগঙ্গা · তুরাগ · বালু…</small></div>
+    </div>
+    <div style="margin-top:10px;display:flex;gap:5px;flex-wrap:wrap">
+      <span class="chip warn">MODELED</span><span class="chip info">DISTRICT-ANCHORED</span><span class="chip">GEOMETRY ±300m</span></div>`;
+    return;
+  }
+  const d=hexData(selected.q,selected.r);
+  const fc=d.flood>66?'bad':d.flood>38?'warn':'ok';
+  const fl=d.flood>66?'উচ্চ':d.flood>38?'মাঝারি':'নিম্ন';
+  const mix=d.mix.map((v,i)=>`<i style="width:${(v*100).toFixed(1)}%;background:${MIXC[i]}"></i>`).join('');
+  const keys=d.mix.map((v,i)=>v>.04?`<span><i style="background:${MIXC[i]}"></i>${MIXN[i]} ${bn(Math.round(v*100))}%</span>`:'').join('');
+  el.innerHTML=`
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+     <b style="font-size:15px">${d.upz}</b><span class="chip">HEX ${d.q},${d.r}</span></div>
+   <div style="font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-top:3px">${d.lat.toFixed(4)}°N ${d.lon.toFixed(4)}°E · ${d.area.toFixed(3)} km²</div>
+   <div class="igrid">
+     <div class="ibox"><label>জনসংখ্যা (মডেল)</label><b>${bn(nf(Math.round(d.pop)))}</b><small>${bn(nf(Math.round(d.dens)))} /কিমি²</small></div>
+     <div class="ibox"><label>রাতের আলো</label><b style="color:var(--jute)">${d.night.toFixed(1)}</b><small>nW/cm²/sr প্রক্সি</small></div>
+     <div class="ibox"><label>উচ্চতা</label><b style="color:var(--paddy)">${d.elev.toFixed(1)} m</b><small>MSL আনুমানিক</small></div>
+     <div class="ibox"><label>বন্যা ঝুঁকি</label><b style="color:var(--${fc==='bad'?'bad':fc==='warn'?'warn':'ok'})">${bn(Math.round(d.flood))}%</b><small>${fl} · ${SEASON[S.season].n.split(' ')[0]}</small></div>
+   </div>
+   <div style="margin-top:11px;font-size:11px;color:var(--muted)">ভূমি-আচ্ছাদন মিশ্রণ · প্রধান: <b style="color:${MIXC[d.dom]}">${MIXN[d.dom]}</b></div>
+   <div class="mixbar">${mix}</div><div class="mixkey">${keys}</div>
+   <div style="margin-top:11px;font-size:11.5px;line-height:1.7;color:var(--muted)">
+     নিকটতম ল্যান্ডমার্ক: <b style="color:var(--text)">${d.lm}</b> · ${bn(d.lmd.toFixed(2))} কিমি<br>
+     সড়ক-প্রবেশ্যতা সূচক: <b style="color:var(--indigo)">${bn(Math.round(d.road))}</b>/১০০</div>
+   <div style="margin-top:10px;display:flex;gap:5px;flex-wrap:wrap">
+     <span class="chip warn">MODELED</span><span class="chip ${fc}">FLOOD ${fl}</span><span class="chip info">VIIRS-PROXY</span></div>`;
+}
+function renderRank(){
+  const el=document.getElementById('rankList');el.innerHTML='';
+  DISTRICTS.forEach((d,i)=>{
+    const row=document.createElement('div');row.className='rankrow'+(i===selDist?' sel':'');
+    const col=i===0?'var(--jute)':i<3?'var(--teal2)':'var(--muted)';
+    row.innerHTML=`<div class="no">${bn(i+1)}</div>
+      <div><div class="rname">${d.n} <span>${d.e}</span></div>
+      <div class="bar"><i style="width:${d.score}%;background:linear-gradient(90deg,var(--tealdeep),${i===0?'var(--jute)':'var(--teal2)'})"></i></div></div>
+      <div class="rscore" style="color:${col}">${bn(d.score)}</div>`;
+    row.addEventListener('click',()=>{selDist=i;renderRank();renderRadar();tick(700);});
+    el.appendChild(row);
+  });
+}
+let selDist=0;
+function renderRadar(){
+  const d=DISTRICTS[selDist];
+  document.getElementById('radarName').textContent=d.n;
+  const svg=document.getElementById('radar'),cx=132,cy=112,rad=76;
+  let s='';
+  for(let ring=1;ring<=4;ring++){
+    const r=rad*ring/4;let pts='';
+    for(let i=0;i<8;i++){const a=Math.PI*2*i/8-Math.PI/2;pts+=`${(cx+r*Math.cos(a)).toFixed(1)},${(cy+r*Math.sin(a)).toFixed(1)} `;}
+    s+=`<polygon points="${pts}" fill="none" stroke="#22423a" stroke-width="${ring===4?1.2:.6}"/>`;
+  }
+  let poly='',dots='';
+  for(let i=0;i<8;i++){
+    const a=Math.PI*2*i/8-Math.PI/2,r=rad*d.s[i]/100;
+    const X=cx+r*Math.cos(a),Y=cy+r*Math.sin(a);
+    poly+=`${X.toFixed(1)},${Y.toFixed(1)} `;
+    dots+=`<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="3" fill="${CRIT[i].c}" stroke="#06100e" stroke-width="1"/>`;
+    const AX=cx+rad*Math.cos(a),AY=cy+rad*Math.sin(a);
+    s+=`<line x1="${cx}" y1="${cy}" x2="${AX.toFixed(1)}" y2="${AY.toFixed(1)}" stroke="${CRIT[i].c}" stroke-width=".9" opacity=".45"/>`;
+    const LX=cx+(rad+22)*Math.cos(a),LY=cy+(rad+22)*Math.sin(a);
+    const anch=Math.abs(Math.cos(a))<.3?'middle':(Math.cos(a)>0?'start':'end');
+    s+=`<text x="${LX.toFixed(1)}" y="${(LY+3).toFixed(1)}" font-size="9" fill="#8ea9a0" text-anchor="${anch}" font-family="Hind Siliguri,sans-serif">${CRIT[i].k}</text>`;
+  }
+  s+=`<polygon points="${poly}" fill="rgba(23,179,163,.26)" stroke="#2fd6c2" stroke-width="1.8"/>`+dots;
+  s+=`<text x="${cx}" y="${cy+rad+44}" font-size="9.5" fill="#5f7a72" text-anchor="middle" font-family="monospace">SCORE ${d.score}/100</text>`;
+  svg.innerHTML=s;
+  document.getElementById('critList').innerHTML=CRIT.map((c,i)=>
+    `<div class="crit"><i style="background:${c.c}"></i>${c.k}<b>${bn(d.s[i])}</b></div>`).join('')+
+    `<div style="grid-column:1/-1;font-size:11.5px;line-height:1.7;color:var(--muted);margin-top:7px;border-top:1px dashed var(--line);padding-top:8px">${d.why}</div>`;
+}
+function renderProv(){
+  const map={approx:['warn','APPROX'],anchor:['info','ANCHORED'],model:['warn','MODELED'],gap:['bad','GAP'],ok:['ok','OPEN']};
+  document.getElementById('provBody').innerHTML=PROV.map(r=>{
+    const m=map[r[3]];
+    return `<tr><td><b>${r[0]}</b></td><td class="src">${r[1]}</td><td class="src">${r[2]}</td>
+      <td><span class="chip ${m[0]}">${m[1]}</span></td><td class="note">${r[4]}</td></tr>`;}).join('');
+  document.getElementById('gapGrid').innerHTML=GAPS.map(g=>
+    `<div class="gapcard ${g.fix?'fix':''}"><h6><span style="color:${g.fix?'var(--ok)':'var(--brick)'}">${g.fix?'✓':'▲'}</span>${g.t}</h6><p>${g.d}</p></div>`).join('');
+}
+
+/* ══════════════════════════════════════════════════════════════
+   ১১ · ইন্টারঅ্যাকশন
+   ══════════════════════════════════════════════════════════════ */
+let ptr={down:false,x:0,y:0,moved:0,id:null};
+function canvasPos(e){const r=cv.getBoundingClientRect();
+  return{x:(e.clientX-r.left)*(R.pw/r.width),y:(e.clientY-r.top)*(R.ph/r.height)};}
+function clampView(){
+  const margin=6;
+  view.cx=cl(view.cx,-margin,WK+margin);view.cy=cl(view.cy,-margin,HK+margin);
+  view.zoom=cl(view.zoom,.8,9);
+}
+function settle(){clearTimeout(settleTimer);settleTimer=setTimeout(()=>{requestRender();},130);}
+cv.addEventListener('pointerdown',e=>{
+  cv.setPointerCapture(e.pointerId);ptr.down=true;ptr.moved=0;ptr.id=e.pointerId;
+  const p=canvasPos(e);ptr.x=p.x;ptr.y=p.y;cv.classList.add('drag');fly=null;audioInit();
+});
+cv.addEventListener('pointermove',e=>{
+  const p=canvasPos(e);
+  if(ptr.down&&e.pointerId===ptr.id){
+    const dx=p.x-ptr.x,dy=p.y-ptr.y;ptr.moved+=Math.abs(dx)+Math.abs(dy);
+    view.cx-=dx/vScale();view.cy-=dy/vScale();ptr.x=p.x;ptr.y=p.y;clampView();settle();
+    hideTip();return;
+  }
+  const x=wx(p.x),y=wy(p.y);
+  const a=axial(x,y,HEXR[S.hexRes]);
+  const h=R.hexMap.get(a.q+','+a.r);
+  hover=h||null;
+  if(h&&S.hexOn)showTip(h,e);else hideTip();
+});
+function endPtr(e){
+  if(!ptr.down)return;ptr.down=false;cv.classList.remove('drag');
+  if(ptr.moved<6){
+    const p=canvasPos(e),a=axial(wx(p.x),wy(p.y),HEXR[S.hexRes]);
+    const h=R.hexMap.get(a.q+','+a.r);
+    if(h){selected=h;pulse=0;renderInspector();tick(880);setTimeout(()=>tick(1320),70);}
+    else{selected=null;renderInspector();}
+  }else requestRender();
+}
+cv.addEventListener('pointerup',endPtr);
+cv.addEventListener('pointercancel',()=>{ptr.down=false;cv.classList.remove('drag');requestRender();});
+cv.addEventListener('pointerleave',()=>{hover=null;hideTip();});
+cv.addEventListener('wheel',e=>{
+  e.preventDefault();audioInit();
+  const p=canvasPos(e),bx=wx(p.x),by=wy(p.y);
+  const f=Math.exp(-e.deltaY*.0016);
+  view.zoom=cl(view.zoom*f,.8,9);
+  view.cx=bx-(p.x-R.pw/2)/vScale();view.cy=by-(p.y-R.ph/2)/vScale();
+  clampView();settle();
+},{passive:false});
+let pinch=null;
+cv.addEventListener('touchstart',e=>{if(e.touches.length===2){
+  pinch={d:Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY),z:view.zoom};}},{passive:true});
+cv.addEventListener('touchmove',e=>{if(e.touches.length===2&&pinch){
+  const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+  view.zoom=cl(pinch.z*d/pinch.d,.8,9);clampView();settle();}},{passive:true});
+cv.addEventListener('touchend',()=>{pinch=null;});
+function showTip(h,e){
+  const d=hexData(h.q,h.r),t=document.getElementById('tip'),r=stage.getBoundingClientRect();
+  t.innerHTML=`<b>${d.upz}</b>
+   <div class="r"><span>জনসংখ্যা</span><em>${nf(Math.round(d.pop))}</em></div>
+   <div class="r"><span>ঘনত্ব</span><em>${nf(Math.round(d.dens))}/km²</em></div>
+   <div class="r"><span>রাতের আলো</span><em>${d.night.toFixed(1)}</em></div>
+   <div class="r"><span>বন্যা</span><em>${Math.round(d.flood)}%</em></div>
+   <div class="r"><span>ভূমি</span><em>${MIXN[d.dom]}</em></div>`;
+  t.classList.add('on');
+  const x=cl(e.clientX-r.left+16,8,r.width-180),y=cl(e.clientY-r.top+14,8,r.height-130);
+  t.style.left=x+'px';t.style.top=y+'px';
+}
+function hideTip(){document.getElementById('tip').classList.remove('on');}
+function zoomBy(f){const bx=view.cx,by=view.cy;view.zoom=cl(view.zoom*f,.8,9);clampView();requestRender();}
+document.getElementById('zin').addEventListener('click',()=>{zoomBy(1.5);tick(760);});
+document.getElementById('zout').addEventListener('click',()=>{zoomBy(1/1.5);tick(560);});
+document.getElementById('zfit').addEventListener('click',()=>{flyTo(WK/2,HK/2,1);tick(620);});
+function flyTo(x,y,z){fly={x0:view.cx,y0:view.cy,z0:view.zoom,x1:x,y1:y,z1:cl(z,.8,9),t0:performance.now(),dur:760};}
+window.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;
+  const step=2.4/view.zoom;let hit=true;
+  switch(e.key){
+    case 'ArrowLeft':view.cx-=step;break;case 'ArrowRi
